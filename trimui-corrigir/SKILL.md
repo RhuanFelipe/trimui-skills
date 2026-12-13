@@ -1,0 +1,25 @@
+---
+name: trimui-corrigir
+description: >-
+  Use this skill when the user invokes /corrigir or reports a bug, crash, black screen, log,
+  audio/input issue, or slowdown on a Trimui port ("corrigir", "consertar", "não abre", "travou").
+  Applies targeted fixes based on TrimuiSmartPro.md, logs changes in CHANGELOG.md/PORT_STATE.json,
+  and asks for hardware re-testing.
+---
+
+# Trimui — Corrigir (`/corrigir`)
+
+Siga integralmente as regras de:
+- `C:\Users\09165616405\.gemini\config\rules\Trimui\00-sistema-e-regras.md`
+- `C:\Users\09165616405\.gemini\config\rules\Trimui\04-corrigir.md`
+- `C:\Users\09165616405\.gemini\config\rules\TrimuiSmartPro.md`
+
+## Procedimento
+
+1. Interpretar o erro, sintoma, print ou log informado do Trimui.
+2. Inspecionar os arquivos envolvidos e consultar `TrimuiSmartPro.md` e `ERROR_DATABASE.md`.
+3. Aplicar somente as correções necessárias e justificadas tecnicamente.
+4. Registrar as alterações em `CHANGELOG.md` e `PORT_STATE.json`.
+5. Explicar exatamente o que foi alterado, o motivo técnico e solicitar novo teste no aparelho.
+
+**Regra crítica:** Não considerar o problema resolvido até a confirmação do usuário no Trimui.

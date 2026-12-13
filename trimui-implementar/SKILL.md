@@ -1,0 +1,25 @@
+---
+name: trimui-implementar
+description: >-
+  Use this skill when the user invokes /implementar or asks to apply all performance, FPS,
+  clock, graphics, image, audio, and control optimizations to a Trimui port after /analisar
+  ("implementar", "aplicar melhorias"). Reads from D:\, applies all applicable TrimuiSmartPro.md
+  improvements, and logs changes in CHANGELOG.md/PORT_STATE.json.
+---
+
+# Trimui — Implementar (`/implementar`)
+
+Siga integralmente as regras de:
+- `C:\Users\09165616405\.gemini\config\rules\Trimui\00-sistema-e-regras.md`
+- `C:\Users\09165616405\.gemini\config\rules\Trimui\02b-implementar.md`
+- `C:\Users\09165616405\.gemini\config\rules\TrimuiSmartPro.md`
+
+## Procedimento
+
+1. Ler o port diretamente do disco `D:\` (`D:\Roms\PORTS\`, `D:\Data\ports\`, `D:\Imgs\PORTS\`) e revisar o resultado do `/analisar`.
+2. Aplicar todas as melhorias possíveis de desempenho/FPS (CPU `scaling_max_freq` até `2000 MHz`, `scaling_governor=performance`, `devfreq/*/governor=performance`, `zram` condicional), vídeo/imagem (`1280x720`, `LIBGL_FB=2`, `EGL/GLES` nativo ou otimizações `gl4es`/shaders, splash `sdl2imgshow` se pesado) e controles/áudio.
+   - **Capa obrigatória:** se `D:\Imgs\PORTS\<Nome>.png` ainda não existir, buscar a **arte oficial** do jogo e gerar a capa em `848x1229` px (PNG, sem distorcer) com o rodapé `adaptação feita por ig: @rhuanfelipee` conforme `TrimuiSmartPro.md`.
+3. Validar `LF` sem BOM e sintaxe POSIX `sh` dos scripts editados.
+4. Registrar as alterações em `CHANGELOG.md` e `PORT_STATE.json` e orientar o próximo passo (`/testar`).
+
+**Regra crítica:** Nunca modificar arquivos protegidos por SHA-256 no NextOS V7 (`nxrun.plan`, `runtime/*`, launcher interno).
