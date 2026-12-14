@@ -10,10 +10,12 @@ description: >-
 
 # Trimui — Pausar Port (`/pausar-port`)
 
+> Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
+
 Siga integralmente as regras de:
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\00-sistema-e-regras.md`
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\08-pausar-port.md`
-- `C:\Users\09165616405\.gemini\config\rules\TrimuiSmartPro.md`
+- `../regras/00-sistema-e-regras.md`
+- `../regras/08-pausar-port.md`
+- `../regras/TrimuiSmartPro.md`
 
 ## Procedimento
 
@@ -29,7 +31,7 @@ Siga integralmente as regras de:
    - Observação geral / Outro motivo.
 2. **Coletar logs e identificar caminhos:** ler logs recentes no `D:\` (`tsp-launch.log`, `log.txt`, `runs/latest`) e localizar a pasta de trabalho do port no `C:\`.
 3. **Salvar progresso do `D:\` no `C:\` e limpar `D:\`:** copiar todo o port atual de `D:\` (`Roms/PORTS/<Nome>.sh`, `Data/ports/<id>/`, `Imgs/PORTS/<Nome>.png`) para a pasta de origem/trabalho no `C:\` (preservando `BACKUP/` e `_backup_original/`), validar a cópia e só então remover esse port de `D:\`.
-4. **Registrar o ocorrido e gerar documentação completa:** atualizar `PORT_STATE.json` (`PAUSADO`), `CHANGELOG.md`, `ERROR_DATABASE.md` do projeto, o índice central `C:\Users\09165616405\.gemini\config\rules\Trimui\PAUSED_PORTS.json` e o relatório em `C:\Users\09165616405\.gemini\config\rules\Trimui\historico_falhas\<id_port>.md` consolidando: tudo o que foi modificado no jogo (arquivos, scripts, binários, shaders, configs), quais bibliotecas/shims/runtimes foram baixados ou adicionados, variáveis/flags testadas, todas as soluções tentadas que não deram certo, respostas do questionário e logs (sem salvar falhas na tabela definitiva de `TrimuiSmartPro.md`).
+4. **Registrar o ocorrido e gerar documentação completa:** atualizar `PORT_STATE.json` (`PAUSADO`), `CHANGELOG.md`, `ERROR_DATABASE.md` do projeto, o índice central `../PAUSED_PORTS.json` e o relatório em `../historico_falhas/<id_port>.md` consolidando: tudo o que foi modificado no jogo (arquivos, scripts, binários, shaders, configs), quais bibliotecas/shims/runtimes foram baixados ou adicionados, variáveis/flags testadas, todas as soluções tentadas que não deram certo, respostas do questionário e logs (sem salvar falhas na tabela definitiva de `TrimuiSmartPro.md`).
 5. **Relatório de retomada:** explicar o diagnóstico provável (renderização, incompatibilidade, libs, controles, RAM, etc.), o que está faltando, o que pesquisar e o que fazer para melhorar o port quando retomar.
 
 **Regra crítica:** Nunca apagar o port de `D:\` antes de confirmar a cópia íntegra no `C:\`, e nunca apagar `BACKUP/` ou `_backup_original/`.

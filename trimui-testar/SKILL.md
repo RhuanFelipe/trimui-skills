@@ -9,10 +9,12 @@ description: >-
 
 # Trimui — Testar (`/testar`)
 
+> Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
+
 Siga integralmente as regras de:
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\00-sistema-e-regras.md`
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\03-testar.md`
-- `C:\Users\09165616405\.gemini\config\rules\TrimuiSmartPro.md`
+- `../regras/00-sistema-e-regras.md`
+- `../regras/03-testar.md`
+- `../regras/TrimuiSmartPro.md`
 
 ## Procedimento (Preventivo / Sem Alterar Arquivos)
 

@@ -9,10 +9,12 @@ description: >-
 
 # Trimui — Dúvidas (`/duvidas`)
 
+> Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
+
 Siga integralmente as regras de:
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\00-sistema-e-regras.md`
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\07-duvidas.md`
-- `C:\Users\09165616405\.gemini\config\rules\TrimuiSmartPro.md`
+- `../regras/00-sistema-e-regras.md`
+- `../regras/07-duvidas.md`
+- `../regras/TrimuiSmartPro.md`
 
 ## Procedimento (Exclusivamente Consultivo)
 

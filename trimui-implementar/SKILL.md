@@ -9,10 +9,12 @@ description: >-
 
 # Trimui — Implementar (`/implementar`)
 
+> Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
+
 Siga integralmente as regras de:
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\00-sistema-e-regras.md`
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\02b-implementar.md`
-- `C:\Users\09165616405\.gemini\config\rules\TrimuiSmartPro.md`
+- `../regras/00-sistema-e-regras.md`
+- `../regras/02b-implementar.md`
+- `../regras/TrimuiSmartPro.md`
 
 ## Procedimento
 

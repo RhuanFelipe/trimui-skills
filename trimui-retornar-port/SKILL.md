@@ -10,14 +10,16 @@ description: >-
 
 # Trimui — Retornar Port (`/retornar-port`)
 
+> Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
+
 Siga integralmente as regras de:
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\00-sistema-e-regras.md`
-- `C:\Users\09165616405\.gemini\config\rules\Trimui\09-retornar-port.md`
-- `C:\Users\09165616405\.gemini\config\rules\TrimuiSmartPro.md`
+- `../regras/00-sistema-e-regras.md`
+- `../regras/09-retornar-port.md`
+- `../regras/TrimuiSmartPro.md`
 
 ## Procedimento
 
-1. **Listar ports pausados:** ler `C:\Users\09165616405\.gemini\config\rules\Trimui\PAUSED_PORTS.json` (e conferir `PORT_STATE.json` de cada projeto).
+1. **Listar ports pausados:** ler `../PAUSED_PORTS.json` (e conferir `PORT_STATE.json` de cada projeto).
 2. **Perguntar qual jogo retomar:** usar `ask_question` trazendo cada port pausado como opção clicável (mais `"Cancelar"` para garantir ao menos 2 opções).
 3. **Validar `D:\` e copiar do `C:\` para `D:\`:** confirmar que `D:\Roms\PORTS`, `D:\Data\ports` e `D:\Imgs\PORTS` existem e copiar o último progresso salvo no `C:\` de volta para `D:\` (nunca copiar `BACKUP/` ou `_backup_original/` para `D:\`).
 4. **Atualizar estado:** atualizar `PORT_STATE.json` (`EM_ANDAMENTO`), `CHANGELOG.md` e remover o port da lista de pausados em `PAUSED_PORTS.json`.
