@@ -1,0 +1,15 @@
+{
+  "lab_ports": [
+    {
+      "port_id": "bladechimera",
+      "project_name": "Blade Chimera",
+      "pc_dir": "C:\\Rhuan\\ports\\BLADE CHIMERA",
+      "sd_wrapper": "D:\\Roms\\PORTS\\Blade Chimera.sh",
+      "sd_data_dir": "D:\\Data\\ports\\bladechimera",
+      "sd_cover": "D:\\Imgs\\PORTS\\Blade Chimera.png",
+      "status_lab": "EM_LABORATORIO",
+      "entered_at": "2026-12-14T21:43:00-03:00",
+      "last_updated": "2026-12-15T08:57:00-03:00"
+    }
+  ]
+}

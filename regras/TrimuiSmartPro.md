@@ -236,6 +236,18 @@ GAMEDIR="$SDROOT/Data/ports/$PORT_ID"; LOGDIR="$GAMEDIR/logs"; mkdir -p "$LOGDIR
 LOG="$LOGDIR/tsp-launch.log"; [ -f "$LOG" ] && mv -f "$LOG" "$LOG.prev"; exec >"$LOG" 2>&1
 echo "inherited LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-} SDL_VIDEODRIVER=${SDL_VIDEODRIVER:-}"
 cd "$GAMEDIR" || exit 1
+SPLASH_BIN="$SDROOT/System/bin/sdl2imgshow"
+SPLASH_BG="$SDROOT/System/resources/background.png"
+SPLASH_FONT="$SDROOT/System/resources/DejaVuSans.ttf"
+if [ -x "$SPLASH_BIN" ] && [ -f "$SPLASH_BG" ] && [ -f "$SPLASH_FONT" ]; then
+  LD_LIBRARY_PATH="$SDROOT/System/lib:/usr/trimui/lib:${LD_LIBRARY_PATH:-}" \
+    "$SPLASH_BIN" -i "$SPLASH_BG" -f "$SPLASH_FONT" -s 36 -c "0,0,0" \
+    -t "Carregando <Nome do Jogo>..." >/dev/null 2>&1 &
+  SPLASH_PID=$!
+  sleep 2
+  kill "$SPLASH_PID" 2>/dev/null || true
+  wait "$SPLASH_PID" 2>/dev/null || true
+fi
 unset LD_PRELOAD SDL_VIDEODRIVER LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER MESA_LOADER_DRIVER_OVERRIDE \
       LIBGL_DRIVERS_PATH __EGL_VENDOR_LIBRARY_FILENAMES SDL_VIDEO_EGL_DRIVER LIBGL_FB LIBGL_ES LIBGL_GL
 export LD_LIBRARY_PATH="/usr/trimui/lib:/usr/lib" SDL_VIDEO_GL_DRIVER="libGLESv2.so" SDL_OPENGL_ES_DRIVER=1
@@ -255,7 +267,7 @@ trap - INT TERM HUP; tsp_cleanup; exit "$STATUS"
 
 - Chamar o launcher interno com `sh` explícito (o shebang dele é `#!/bin/bash`, que no TSP é BusyBox) e em segundo plano + `wait`, para repassar sinais e restaurar governor/zram ao sair.
 - Versão completa de referência: `Roms/PORTS/Wario Land - Shake It!.sh` do port `wario-shakeit`.
-- **Tela de carregamento em ports pesados (`sdl2imgshow`):** em runners que carregam dados grandes de forma síncrona antes de criar a janela (ex.: `gmloadernext.aarch64` lendo `game.droid`/`audiogroup*.dat`), exibir splash **antes** do `unset` de ambiente usando `$SDROOT/System/bin/sdl2imgshow` (com `LD_LIBRARY_PATH="$SDROOT/System/lib:/usr/trimui/lib:${LD_LIBRARY_PATH:-}"`, `$SDROOT/System/resources/background.png` e `DejaVuSans.ttf`), aguardar `2s` (`sleep 2`, inteiro para compatibilidade total com BusyBox e tempo suficiente para desenhar no `/dev/fb0`) e encerrar (`kill "$SPLASH_PID"` + `wait "$SPLASH_PID"`) antes de iniciar o jogo — a imagem permanece no `/dev/fb0` sem conflito de SDL2/EGL/controles.
+- **Tela de carregamento obrigatória em todos os ports (`sdl2imgshow`):** incluir **sempre** no wrapper (`Roms/PORTS/<Nome do Jogo>.sh`), **antes** do `unset` de ambiente, o bloco padrão usando `$SDROOT/System/bin/sdl2imgshow` com `LD_LIBRARY_PATH="$SDROOT/System/lib:/usr/trimui/lib:${LD_LIBRARY_PATH:-}"`, `-i "$SDROOT/System/resources/background.png"`, **obrigatório** `-f "$SDROOT/System/resources/DejaVuSans.ttf" -s 36 -c "0,0,0"` junto de `-t "Carregando <Nome do Jogo>..."` (sem `-f`, o texto/splash falha), aguardar `sleep 2` (inteiro para compatibilidade total com BusyBox e tempo suficiente para desenhar no `/dev/fb0`) e encerrar (`kill "$SPLASH_PID"` + `wait "$SPLASH_PID"`) antes de iniciar o jogo — a imagem permanece no `/dev/fb0` sem conflito de SDL2/EGL/controles.
 
 ---
 
@@ -294,7 +306,7 @@ Sempre que este arquivo de regras/skill for carregado durante o trabalho em um p
 | Rastro/espelhamento na faixa inferior do fundo em áreas altas de salas 4:3 no `gmloadernext` (`neoH` do *Advent Neon*)    | Câmera 4:3 (`640×480` com `zoom=0.5`) usando fundos `640×360` (`16:9`), `VTiled=0`, sem `sScreenGrid` e `sFactor=2` (`360 px` < `480 px`), deixando `120 px` inferiores sem cobertura nem limpeza de cor; `libyoyo.so` também lê `assets/game.droid` de dentro de `game.apk` | Elevar `sFactor` nas chamadas `setLayerAsBackground` do `oBGController` da sala (`gml_RoomCC_neoH_17_Create`: `0x840f0002` → `0x840f0003`, escala `1.5×` = `960×540` sem alterar offsets) e atualizar `assets/game.droid` em disco e dentro de `game.apk` |
 | Ausência de drivers `EGL`/`GLESv2` 32-bit (`armhf`) no TSP para jogos Unity `armv7` (`neoninferno`) | O sistema e os drivers PowerVR GE8300 do Trimui Smart Pro são exclusivamente `aarch64`, impedindo o carregamento direto de `libGLESv2.so.2`/`libEGL.so.1` em processos `armhf` | Usar ponte IPC 32→64 (`tspgl3`): servidor `aarch64` (`neoninferno_present`, `GLIBC_2.17`, `sigaction` sem `SA_RESTART`, `poll(..., 250)` antes de `accept()`, FBO `1280×720` em PowerVR GLES 3.2) + cliente `armhf` (`glbridge/libGLESv2.so.2` e `libEGL.so.1`, `GLIBC_2.4`, exportando funções GLES 3.2 e `eglQueryDevicesEXT`/`eglQueryDeviceStringEXT`/`eglGetPlatformDisplayEXT`) |
 | `bionic_mutex_unlock` rejeitando ponteiros altos e `SIGILL` (`mcr p15`) em `libmonobdwgc-2.0.so` no `neoninferno` (`PER_LINUX32`) | Em kernel `aarch64` (`PER_LINUX32`), `malloc`/`mmap` retornam endereços até `0xffffffff` rejeitados por `bionic_mutex_unlock`, e o JIT do Mono emite `mcr p15` (`CP15BEN=0` no kernel `4.9.191`) | Patchear `bionic_mutex_unlock` no `ua_host` (`0xb48ae`: `movt r2, #0xffd2`; `0xb48c2`: `b.n c4944`) para aceitar ponteiros `>= 0x2d0000` até `0xffffffff`, e substituir `mcr p15` em `lib/libmonobdwgc-2.0.so` (`0x1f8920`) por `nop; dmb ish` (`0000a0e15bf07ff5`) |
-| Tela de abertura do port (`sdl2imgshow`) não aparece antes de iniciar o jogo | Reduzir a espera do `sdl2imgshow` abaixo de `sleep 2` (ex.: `usleep 250000`) encerra o processo antes de concluir a exibição no `/dev/fb0` | Manter `sleep 2` no wrapper (`Roms/PORTS/<Jogo>.sh`) antes de encerrar `$SPLASH_PID` (`kill` + `wait`) e chamar o launcher interno |
+| Tela de abertura do port (`sdl2imgshow`) não aparece antes de iniciar o jogo | Reduzir a espera do `sdl2imgshow` abaixo de `sleep 2` (ex.: `usleep 250000`) ou omitir `-f "$SDROOT/System/resources/DejaVuSans.ttf" -s 36 -c "0,0,0"` ao usar `-t` | Manter sempre no wrapper (`Roms/PORTS/<Jogo>.sh`) o bloco completo com `-i "$SPLASH_BG" -f "$SPLASH_FONT" -s 36 -c "0,0,0" -t "Carregando <Jogo>..."` e `sleep 2` antes de `kill` + `wait` |
 | `Killed` (`exit_status=137` — OOM Killer) em transições/cutscenes no `gmloadernext` (`adventneon`) com `MemTotal=997816kB` | Kernel do TSP não possui `zram0` funcional (`swap_active=0`), e o consumo de `game.droid`/`audiogroup*`/texturas/superfícies excede 1 GB de RAM | Adicionar fallback de swap (`256M`) via `losetup` (`$GAMEDIR/userdata/.swap` + `mkswap` + `swapon`, liberando com `swapoff` + `losetup -d` em `tsp_cleanup()`), exportar `MALLOC_TRIM_THRESHOLD_=65536` e `MALLOC_MMAP_THRESHOLD_=65536`, e desativar `disableDistortion` (`true`) em `aNConfig.cfg` |
 | `ALSA underrun` / engasgo com `port_clocks.py` ativo no `adventneon` | `port_clocks.py` só eleva `scaling_max_freq` no `rk3326`, mantendo o TSP limitado (`1200–1608 MHz`) e sem `devfreq` em `performance` | No wrapper (`Roms/PORTS/<Jogo>.sh`), elevar `scaling_max_freq` até `2000 MHz` (fallback `1800 MHz`) via `scaling_available_frequencies` e aplicar `performance` em `/sys/class/devfreq/*/governor` com restauração no `tsp_cleanup()` |
 

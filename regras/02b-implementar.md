@@ -15,7 +15,7 @@ Aplicar **todas as melhorias técnicas cabíveis** para o jogo rodar no Trimui S
    - Garantir saída `1280x720` (`16:9`, HD/720p — `W=1280`, `H=720`), `video.aspect=auto` e `LIBGL_FB_TEX_SCALE` em `1.0` (sem borrão desnecessário). Todos os jogos devem seguir essa configuração de tela; se o jogo não puder preencher `1280x720` (`16:9`), adicionar um **background estilizado gamer** (bezel/moldura) para nunca deixar o fundo preto.
    - Em ports OpenGL ES nativo: limpar variáveis conflitantes de `Emus/PORTS/launch.sh` (`LIBGL_*`, `MESA_*`, `SDL_VIDEODRIVER`, `LD_PRELOAD`) e configurar `LD_LIBRARY_PATH="/usr/trimui/lib:/usr/lib"`, `SDL_VIDEO_GL_DRIVER="libGLESv2.so"` e `SDL_OPENGL_ES_DRIVER=1`.
    - Em ports `gl4es`: garantir `LIBGL_FB=2` e, quando aplicável, otimizar alocações `GL_RGB` → `GL_RGBA` e reduzir taps redundantes em shaders pesados.
-   - Em ports com carregamento síncrono pesado antes da janela: adicionar tela de carregamento (`sdl2imgshow` com `sleep 2` antes do `kill`/`wait`).
+   - **Tela de carregamento obrigatória em todos os ports (`sdl2imgshow`):** incluir sempre no wrapper `Roms/PORTS/<Nome>.sh`, antes do `unset` de ambiente, o bloco padrão com `$SDROOT/System/bin/sdl2imgshow -i "$SPLASH_BG" -f "$SPLASH_FONT" -s 36 -c "0,0,0" -t "Carregando <Nome>..."` (`SPLASH_BG="$SDROOT/System/resources/background.png"`, `SPLASH_FONT="$SDROOT/System/resources/DejaVuSans.ttf"`), `sleep 2` e `kill`/`wait`.
 
 3. **Controles, Áudio e Acabamento:**
    - Garantir `SDL_GAMECONTROLLERCONFIG_FILE` apontando para `Apps/PortMaster/PortMaster/gamecontrollerdb.txt` (ou local) e mapeamento padrão no `NEXTOSCONTROLLERS.gptk` (sem botões duplicados).

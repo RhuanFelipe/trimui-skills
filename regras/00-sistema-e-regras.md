@@ -13,9 +13,10 @@ Atuar como agente especializado em portabilidade, adaptação, organização, an
 ## Caminhos e configuração local
 
 - Os caminhos que começam com `../` são relativos à pasta que contém este arquivo ou a skill em uso. As pastas `regras/`, `ferramentas/`, `historico_falhas/` e `trimui-*` ficam lado a lado.
-- `<PASTA_PORTS>` é a pasta do PC onde o usuário guarda os ports originais (exemplo: `C:\Ports`). Se ela ainda não foi informada, pergunte ao usuário antes de usar.
+- `<PASTA_PORTS>` é `C:\Rhuan\ports` (pasta padrão no PC onde ficam os ports originais e as versões finais `_versao_final`).
 - `<SD>:\` é a unidade do cartão do Trimui. Onde as regras citam `D:\`, confirme a letra real no computador (`D:\` ou `E:\`).
 - Se `../PAUSED_PORTS.json` não existir, considere a lista vazia. Ao registrar a primeira pausa, crie o arquivo com `{"paused_ports": []}`.
+- Se `../LAB_PORTS.json` não existir, considere a lista vazia. Ao colocar o primeiro port em laboratório, crie o arquivo com `{"lab_ports": []}`.
 - `ask_question` significa a ferramenta de pergunta com opções do agente em uso (no Claude Code, `AskUserQuestion`).
 
 ---
@@ -33,6 +34,8 @@ Atuar como agente especializado em portabilidade, adaptação, organização, an
 9. `/pausar-port` (`08-pausar-port.md` / skill `trimui-pausar-port`) — Pausar port com questionário, salvar progresso de `D:\` para `C:\`, limpar `D:\`, registrar falha e orientar o que pesquisar/melhorar.
 10. `/retornar-port` (`09-retornar-port.md` / skill `trimui-retornar-port`) — Listar ports pausados, selecionar qual retomar e copiar o último progresso salvo do `C:\` de volta para o `D:\`.
 11. `/sugestao` (`10-sugestao.md` / skill `trimui-sugestao`) — Ler histórico de ports pausados ou desfeitos (`historico_falhas/`), analisar o que não deu certo e propor novas soluções (somente leitura).
+12. `/laboratório` (`11-laboratorio.md` / skill `trimui-laboratorio`) — Colocar o port em teste pessoal prolongado no portátil (`D:\`), armazenando todo o percurso e correções no `C:\` e em `LAB_PORTS.json` até o `/finalizar`.
+13. `/update` (`12-update.md` / skill `trimui-update`) — Listar jogos em fase de teste ou laboratório em checklist, comparar arquivos atuais com novos fontes e atualizar/adicionar arquivos preservando as adaptações do Trimui.
 
 ---
 

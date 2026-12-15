@@ -91,6 +91,7 @@ No Claude Code, digite o nome da skill (`/trimui-portar`). No Antigravity, peça
 | `/trimui-pausar-port` | Guardar o progresso no PC e limpar o cartão |
 | `/trimui-retornar-port` | Retomar um port pausado |
 | `/trimui-sugestao` | Receber ideias para um port que falhou |
+| `/trimui-update` | Atualizar fontes ou adicionar arquivos novos em ports em teste ou laboratório |
 
 ### Exemplo
 
