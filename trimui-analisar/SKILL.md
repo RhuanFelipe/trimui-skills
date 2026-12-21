@@ -17,6 +17,7 @@ Siga integralmente as regras de:
 - `../regras/00-sistema-e-regras.md`
 - `../regras/02-analisar.md`
 - `../regras/TrimuiSmartPro.md`
+- `../regras/16-gamemaker.md` — **só se houver `data.win`/`gmloadernext`** (YYC = REPROVADO; conferir versão, wrapper e extensões)
 
 ## Procedimento (Somente Leitura + Viabilidade de Download/Docker)
 

@@ -39,3 +39,7 @@
 - Arquivos que precisaram ser modificados.
 - Possíveis problemas identificados.
 - Próxima etapa recomendada (`/trimui-analisar`).
+
+## GameMaker (`data.win`)
+
+Se a pasta tiver `data.win`, siga `16-gamemaker.md`: nesta etapa faça só a triagem bytecode/YYC (YYC = parar), liste as extensões e crie a estrutura inicial. Não baixe loader/wrapper nem converta para `game.droid` ainda — isso é do `/trimui-implementar`, depois do `/trimui-analisar` confirmar a versão. Sem `data.win`, ignore.

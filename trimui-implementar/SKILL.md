@@ -15,11 +15,13 @@ Siga integralmente as regras de:
 - `../regras/00-sistema-e-regras.md`
 - `../regras/02b-implementar.md`
 - `../regras/TrimuiSmartPro.md`
+- `../regras/16-gamemaker.md` — **só se houver `data.win`/`gmloadernext`** (conversão `game.droid`, wrapper aarch64, RAM sem swap em exFAT)
 
 ## Procedimento
 
 1. Ler o port diretamente do disco `D:\` (`D:\Roms\PORTS\`, `D:\Data\ports\`, `D:\Imgs\PORTS\`) e revisar o resultado do `/trimui-analisar`.
 2. **Instalar dependências e adaptar via Docker (quando aplicável):** baixar/instalar todos os arquivos e libs faltantes identificados no `/trimui-analisar` (oficiais primeiro; alternativa mais próxima se não houver oficial). Se precisar de **Docker** para compilar/adaptar algum runtime ou lib (`GLIBC <= 2.28`), confirmar com o usuário antes de usar o Docker, validar com `tsp_elfinfo.py` e instalar no port.
+   - **GameMaker (`data.win`):** é nesta etapa que o port testável é montado — baixar `gmloadernext.aarch64` + wrapper da mesma versão, instalar libs aarch64 e converter os dados do usuário para `assets/game.droid`, conforme `../regras/16-gamemaker.md`.
 3. Aplicar todas as melhorias possíveis de desempenho/FPS (CPU `scaling_max_freq` até `2000 MHz`, `scaling_governor=performance`, `devfreq/*/governor=performance`, `zram` condicional), vídeo/imagem (`1280x720`, `LIBGL_FB=2`, `EGL/GLES` nativo ou otimizações `gl4es`/shaders, splash `sdl2imgshow` se pesado) e controles/áudio.
    - **Capa obrigatória:** se `D:\Imgs\PORTS\<Nome>.png` ainda não existir, buscar a **arte oficial** do jogo e gerar a capa em `848x1229` px (PNG, sem distorcer) com o rodapé `adaptação feita por ig: @rhuanfelipee` conforme `TrimuiSmartPro.md`.
 4. Validar `LF` sem BOM e sintaxe POSIX `sh` dos scripts editados.

@@ -21,3 +21,7 @@
 - Preservar a integridade dos arquivos não relacionados ao erro.
 - Não aplicar várias alterações sem necessidade.
 - Explicar o motivo de cada modificação e o que foi alterado exatamente.
+
+## GameMaker (`data.win`)
+
+Se o port usar `gmloadernext`, siga `16-gamemaker.md` e corrija pelo `logs/tsp-launch.log` (extensões, OOM 137). Nunca criar swap em exFAT. Sem `gmloadernext`, ignore.

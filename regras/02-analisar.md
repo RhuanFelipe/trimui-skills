@@ -55,3 +55,7 @@ Apresentar separado em:
    - `APROVADO COM RESSALVAS`: existem pontos que precisam de atenção.
    - `REPROVADO`: existem problemas que impedem o prosseguimento.
    - **Bloco final obrigatório (leitura rápida):** manter todas as inconsistências detalhadas nas seções acima, mas **encerrar sempre a resposta** (tanto em `/trimui-analisar` quanto ao concluir uma implementação/ajuste de port) com um resumo final curto e explícito contendo o **Percentual de Acerto total (`XX%`) e o status (`APROVADO`, `APROVADO COM RESSALVAS` ou `REPROVADO`)**, para que o usuário veja o resultado imediatamente sem precisar ler todo o relatório.
+
+## GameMaker (`data.win`)
+
+Se houver `data.win`/`gmloadernext`, siga `16-gamemaker.md`: YYC = REPROVADO; bytecode exige wrapper da mesma versão e checagem de extensões (FMOD/Discord/cURL) no percentual. Sem `data.win`, ignore.

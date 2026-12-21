@@ -15,6 +15,7 @@ Siga integralmente as regras de:
 - `../regras/00-sistema-e-regras.md`
 - `../regras/04-corrigir.md`
 - `../regras/TrimuiSmartPro.md`
+- `../regras/16-gamemaker.md` — **só se houver `data.win`/`gmloadernext`** (corrigir pelo log: FMOD/extensões, OOM 137 sem swap em exFAT)
 
 ## Procedimento
 

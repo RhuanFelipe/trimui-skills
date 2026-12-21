@@ -34,3 +34,7 @@ Aplicar **todas as melhorias técnicas cabíveis** para o jogo rodar no Trimui S
 
 - Registrar todas as melhorias aplicadas em `CHANGELOG.md` e atualizar `PORT_STATE.json`.
 - Apresentar um resumo objetivo do que foi implementado e orientar seguir para `/trimui-testar`.
+
+## GameMaker (`data.win`)
+
+Se houver `data.win`/`gmloadernext`, siga `16-gamemaker.md` e monte aqui o port testável: baixar `gmloadernext.aarch64` e o wrapper da mesma versão do GameMaker confirmada no `/trimui-analisar`, instalar as libs aarch64, converter os dados do usuário para `assets/game.droid` (+ audiogroups), gerar `gmloader.json` (`disable_depth`/`disable_rumble`), launcher com malloc thresholds e log em `logs/tsp-launch.log`. Nada de swapfile em exFAT. Ao terminar, a estrutura tem de estar pronta para o `/trimui-testar` no aparelho. Sem `data.win`, ignore.

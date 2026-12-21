@@ -15,6 +15,7 @@ Siga integralmente as regras de:
 - `../regras/00-sistema-e-regras.md`
 - `../regras/01-portar.md`
 - `../regras/TrimuiSmartPro.md`
+- `../regras/16-gamemaker.md` — **só se houver `data.win`/`gmloadernext`** (triagem bytecode/YYC antes de montar; YYC = parar e avisar)
 
 ## Procedimento
 
