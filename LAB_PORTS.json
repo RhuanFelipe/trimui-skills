@@ -21,6 +21,39 @@
       "status_lab": "EM_LABORATORIO",
       "entered_at": "2026-12-19T14:30:00-03:00",
       "last_updated": "2026-12-19T14:30:00-03:00"
+    },
+    {
+      "port_id": "omegastrike",
+      "project_name": "Omega Strike",
+      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Omega Strike",
+      "sd_wrapper": "E:\\Roms\\PORTS\\Omega Strike.sh",
+      "sd_data_dir": "E:\\Data\\ports\\omegastrike",
+      "sd_cover": "E:\\Imgs\\PORTS\\Omega Strike.png",
+      "status_lab": "EM_LABORATORIO",
+      "entered_at": "2026-12-21T12:32:00-03:00",
+      "last_updated": "2026-12-21T12:32:00-03:00"
+    },
+    {
+      "port_id": "bleed",
+      "project_name": "Bleed",
+      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Bleed",
+      "sd_wrapper": "E:\\Roms\\PORTS\\Bleed.sh",
+      "sd_data_dir": "E:\\Data\\ports\\bleed",
+      "sd_cover": "E:\\Imgs\\PORTS\\Bleed.png",
+      "status_lab": "EM_LABORATORIO",
+      "entered_at": "2026-12-21T12:36:00-03:00",
+      "last_updated": "2026-12-21T12:36:00-03:00"
+    },
+    {
+      "port_id": "bleed2",
+      "project_name": "Bleed 2",
+      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Bleed 2",
+      "sd_wrapper": "E:\\Roms\\PORTS\\Bleed 2.sh",
+      "sd_data_dir": "E:\\Data\\ports\\bleed2",
+      "sd_cover": "E:\\Imgs\\PORTS\\Bleed 2.png",
+      "status_lab": "EM_LABORATORIO",
+      "entered_at": "2026-12-21T12:36:00-03:00",
+      "last_updated": "2026-12-21T12:36:00-03:00"
     }
   ]
 }

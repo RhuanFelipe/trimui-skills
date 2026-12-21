@@ -26,6 +26,7 @@ Siga integralmente as regras de:
    - **Capa obrigatória:** se `D:\Imgs\PORTS\<Nome>.png` ainda não existir, buscar a **arte oficial** do jogo e gerar a capa em `848x1229` px (PNG, sem distorcer) com o rodapé `adaptação feita por ig: @rhuanfelipee` conforme `TrimuiSmartPro.md`.
 4. Validar `LF` sem BOM e sintaxe POSIX `sh` dos scripts editados.
 5. **Atualizar cache de ports (`<SD>:\Roms\PORTS\PORTS_cache7.db`):** quando existir no cartão montado (`D:\` ou `E:\`), verificar quantos jogos estão registrados em `PORTS_roms`, adicionar/atualizar o port atual (`<Nome>.sh` + `Imgs/PORTS/<Nome>.png`), validar `PRAGMA integrity_check = ok` e reportar o total atualizado.
-6. Registrar as alterações em `CHANGELOG.md` e `PORT_STATE.json` e orientar o próximo passo (`/trimui-testar`).
+6. Registrar as alterações em `CHANGELOG.md` e `PORT_STATE.json`.
+7. **Recalcular Percentual de Acerto e Resumo Final obrigatório:** após implementar todas as adaptações, refazer o cálculo do **Percentual de Acerto (`0%` a `100%`)** nos 4 blocos (estrutura `20%`, binários/libs `30%`, scripts/vídeo `25%`, configs/riscos `25%`), exibir um resumo objetivo do que foi implementado e encerrar com um bloco final curto contendo o **TOTAL (`XX%`) atualizado**, o status (`APROVADO`, `APROVADO COM RESSALVAS` ou `REPROVADO`) e a orientação para o próximo passo (`/trimui-testar`).
 
 **Regra crítica:** Nunca modificar arquivos protegidos por SHA-256 no NextOS V7 (`nxrun.plan`, `runtime/*`, launcher interno).

@@ -33,7 +33,7 @@ Aplicar **todas as melhorias técnicas cabíveis** para o jogo rodar no Trimui S
 ## Registro Obrigatório
 
 - Registrar todas as melhorias aplicadas em `CHANGELOG.md` e atualizar `PORT_STATE.json`.
-- Apresentar um resumo objetivo do que foi implementado e orientar seguir para `/trimui-testar`.
+- **Recalcular Percentual de Acerto e Resumo Final obrigatório:** após concluir todas as adaptações no port, refazer o cálculo do **Percentual de Acerto (`0%` a `100%`)** nos 4 blocos (estrutura `20%`, binários/libs `30%`, scripts/vídeo `25%`, configs/riscos `25%`, comparando com o resultado anterior do `/trimui-analisar`), apresentar um resumo objetivo do que foi implementado e encerrar a resposta com um bloco final curto destacando o **Percentual de Acerto total atualizado (`XX%`)**, o status (`APROVADO`, `APROVADO COM RESSALVAS` ou `REPROVADO`) e a orientação para seguir para `/trimui-testar`.
 
 ## GameMaker (`data.win`)
 
