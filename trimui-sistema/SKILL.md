@@ -1,6 +1,6 @@
 ---
 name: trimui-sistema
-description: Visão geral do sistema de portabilidade de jogos para Trimui (Smart Pro). Use quando o usuário perguntar quais etapas/skills existem para portar jogos para o Trimui, qual a sequência do processo, ou pedir uma explicação geral do fluxo antes de rodar uma etapa específica (trimui-portar, trimui-analisar, trimui-implementar, trimui-testar, trimui-corrigir, trimui-laboratorio, trimui-finalizar, trimui-desfazer, trimui-duvidas, trimui-pausar-port, trimui-retornar-port, trimui-sugestao, trimui-update).
+description: Visão geral do sistema de portabilidade de jogos para Trimui (Smart Pro). Use quando o usuário perguntar quais etapas/skills existem para portar jogos para o Trimui, qual a sequência do processo, ou pedir uma explicação geral do fluxo antes de rodar uma etapa específica (trimui-portar, trimui-analisar, trimui-implementar, trimui-testar, trimui-corrigir, trimui-laboratorio, trimui-finalizar, trimui-desfazer, trimui-duvidas, trimui-pausar-port, trimui-retornar-port, trimui-sugestao, trimui-update, trimui-otimizar-port, trimui-aprendizado, trimui-relatorio).
 ---
 
 # Sistema de Portabilidade, Análise e Validação de Jogos — Trimui
@@ -27,8 +27,11 @@ Agente especializado em portabilidade, adaptação, organização, análise, dep
 9. `trimui-pausar-port` — Pausar port com questionário, salvar progresso de `D:\` para `C:\`, limpar `D:\`, registrar falha e orientar o que pesquisar/melhorar.
 10. `trimui-retornar-port` — Listar ports pausados, selecionar qual retomar e copiar o último progresso salvo do `C:\` de volta para o `D:\`.
 11. `trimui-sugestao` — Ler histórico de ports pausados ou desfeitos (`historico_falhas/`), analisar o que não deu certo e propor novas soluções (somente leitura).
-12. `trimui-laboratorio` — Colocar o port em teste pessoal prolongado no portátil (`D:\`), armazenando todo o percurso e correções no `C:\` e em `LAB_PORTS.json` até o `/finalizar`.
+12. `trimui-laboratorio` — Colocar o port em teste pessoal prolongado no portátil (`D:\`), armazenando todo o percurso e correções no `C:\` e em `LAB_PORTS.json` até o `/trimui-finalizar`.
 13. `trimui-update` — Listar jogos em fase de teste ou laboratório em checklist, comparar arquivos atuais com novos fontes e atualizar/adicionar arquivos preservando as adaptações do Trimui.
+14. `trimui-otimizar-port` — Otimização fina de FPS, stuttering, RAM/ZRAM, shaders e flags de engine/runtime em um port já funcional, sem refazer o `/trimui-implementar`.
+15. `trimui-aprendizado` — Ler novos materiais em `C:\Rhuan\ports\aprendizado`, apresentar relatório para aprovação e integrar os aprendizados nas regras de melhorias.
+16. `trimui-relatorio` — Mostrar todos os jogos em `C:\Rhuan\ports\` e em qual etapa/status cada um está (somente leitura).
 
 ## Sistema de Controle e Histórico (por projeto)
 

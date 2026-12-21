@@ -1,13 +1,13 @@
 ---
 name: trimui-implementar
 description: >-
-  Use this skill when the user invokes /implementar or asks to apply all performance, FPS,
-  clock, graphics, image, audio, and control optimizations to a Trimui port after /analisar
+  Use this skill when the user invokes /trimui-implementar or asks to apply all performance, FPS,
+  clock, graphics, image, audio, and control optimizations to a Trimui port after /trimui-analisar
   ("implementar", "aplicar melhorias"). Reads from D:\, applies all applicable TrimuiSmartPro.md
   improvements, and logs changes in CHANGELOG.md/PORT_STATE.json.
 ---
 
-# Trimui — Implementar (`/implementar`)
+# Trimui — Implementar (`/trimui-implementar`)
 
 > Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
 
@@ -18,10 +18,12 @@ Siga integralmente as regras de:
 
 ## Procedimento
 
-1. Ler o port diretamente do disco `D:\` (`D:\Roms\PORTS\`, `D:\Data\ports\`, `D:\Imgs\PORTS\`) e revisar o resultado do `/analisar`.
-2. Aplicar todas as melhorias possíveis de desempenho/FPS (CPU `scaling_max_freq` até `2000 MHz`, `scaling_governor=performance`, `devfreq/*/governor=performance`, `zram` condicional), vídeo/imagem (`1280x720`, `LIBGL_FB=2`, `EGL/GLES` nativo ou otimizações `gl4es`/shaders, splash `sdl2imgshow` se pesado) e controles/áudio.
+1. Ler o port diretamente do disco `D:\` (`D:\Roms\PORTS\`, `D:\Data\ports\`, `D:\Imgs\PORTS\`) e revisar o resultado do `/trimui-analisar`.
+2. **Instalar dependências e adaptar via Docker (quando aplicável):** baixar/instalar todos os arquivos e libs faltantes identificados no `/trimui-analisar` (oficiais primeiro; alternativa mais próxima se não houver oficial). Se precisar de **Docker** para compilar/adaptar algum runtime ou lib (`GLIBC <= 2.28`), confirmar com o usuário antes de usar o Docker, validar com `tsp_elfinfo.py` e instalar no port.
+3. Aplicar todas as melhorias possíveis de desempenho/FPS (CPU `scaling_max_freq` até `2000 MHz`, `scaling_governor=performance`, `devfreq/*/governor=performance`, `zram` condicional), vídeo/imagem (`1280x720`, `LIBGL_FB=2`, `EGL/GLES` nativo ou otimizações `gl4es`/shaders, splash `sdl2imgshow` se pesado) e controles/áudio.
    - **Capa obrigatória:** se `D:\Imgs\PORTS\<Nome>.png` ainda não existir, buscar a **arte oficial** do jogo e gerar a capa em `848x1229` px (PNG, sem distorcer) com o rodapé `adaptação feita por ig: @rhuanfelipee` conforme `TrimuiSmartPro.md`.
-3. Validar `LF` sem BOM e sintaxe POSIX `sh` dos scripts editados.
-4. Registrar as alterações em `CHANGELOG.md` e `PORT_STATE.json` e orientar o próximo passo (`/testar`).
+4. Validar `LF` sem BOM e sintaxe POSIX `sh` dos scripts editados.
+5. **Atualizar cache de ports (`<SD>:\Roms\PORTS\PORTS_cache7.db`):** quando existir no cartão montado (`D:\` ou `E:\`), verificar quantos jogos estão registrados em `PORTS_roms`, adicionar/atualizar o port atual (`<Nome>.sh` + `Imgs/PORTS/<Nome>.png`), validar `PRAGMA integrity_check = ok` e reportar o total atualizado.
+6. Registrar as alterações em `CHANGELOG.md` e `PORT_STATE.json` e orientar o próximo passo (`/trimui-testar`).
 
 **Regra crítica:** Nunca modificar arquivos protegidos por SHA-256 no NextOS V7 (`nxrun.plan`, `runtime/*`, launcher interno).

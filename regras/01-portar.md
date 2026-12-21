@@ -1,4 +1,4 @@
-# Passo 1 — `/portar` (Iniciar e Organizar a Portabilidade)
+# Passo 1 — `/trimui-portar` (Iniciar e Organizar a Portabilidade)
 
 > **Referência técnica:** `TrimuiSmartPro.md` (estrutura `Roms/PORTS/`, `Data/ports/<id>/`, `Imgs/PORTS/` e destino `D:\`).
 
@@ -13,6 +13,11 @@
 7. Criar a estrutura de diretórios necessária.
 8. Copiar os arquivos para seus respectivos destinos.
 9. Registrar todas as operações realizadas em `PORT_STATE.json` e `CHANGELOG.md`.
+
+### Escopo do `/trimui-portar` no Fluxo Oficial
+
+- **Objetivo desta etapa:** pegar os arquivos do jogo, separar, organizar na estrutura padrão do Trimui (`Roms/PORTS/`, `Data/ports/<id>/`, `Imgs/PORTS/`), criar a capa oficial `848x1229` e apontar arquivos faltantes óbvios (sem baixar runtimes nem compilar via Docker nesta etapa).
+- **Próximo passo:** orientar o usuário a executar `/trimui-analisar`, onde serão avaliados a porcentagem real, o que está faltando e se é possível baixar ou adaptar/compilar (incluindo Docker).
 
 ## Regras
 
@@ -33,4 +38,4 @@
 - Arquivos que foram copiados.
 - Arquivos que precisaram ser modificados.
 - Possíveis problemas identificados.
-- Próxima etapa recomendada (`/analisar`).
+- Próxima etapa recomendada (`/trimui-analisar`).

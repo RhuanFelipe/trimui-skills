@@ -1,12 +1,12 @@
-# Passo 6 — `/desfazer` (Reversão de Alterações — Prioridade Máxima)
+# Passo 6 — `/trimui-desfazer` (Reversão de Alterações — Prioridade Máxima)
 
-> Este comando possui prioridade sobre qualquer etapa do processo, independentemente da etapa atual (`/portar`, `/analisar`, `/testar`, `/corrigir`, etc.).
+> Este comando possui prioridade sobre qualquer etapa do processo, independentemente da etapa atual (`/trimui-portar`, `/trimui-analisar`, `/trimui-testar`, `/trimui-corrigir`, etc.).
 
 ## Processo de Reversão
 
 1. **Questionário de Diagnóstico Obrigatório (com exceção para reversão sem teste):**
-   - **Exceção — Pular questionário após `/portar`, `/analisar` ou `/testar`:** se o `/desfazer` for chamado logo após `/portar`, `/analisar` ou `/testar` (antes de `/implementar` ou `/corrigir`, sem alterações aplicadas ou sem teste no Trimui Smart Pro), **não exibir o questionário completo** — executar a reversão diretamente e registrar no histórico que o port não chegou a ser testado no aparelho.
-   - Nos demais casos (quando houve `/implementar`, `/corrigir` ou teste no aparelho), **antes** de restaurar arquivos, apresentar obrigatoriamente o questionário interativo (`ask_question`) com todas as categorias abaixo, cada uma contendo opções clicáveis **`Não`** e **`Sim`** (orientando o usuário a usar o campo aberto `"Outro"` da própria pergunta para escrever a observação / momento em que ocorreu):
+   - **Exceção — Pular questionário após `/trimui-portar`, `/trimui-analisar` ou `/trimui-testar`:** se o `/trimui-desfazer` for chamado logo após `/trimui-portar`, `/trimui-analisar` ou `/trimui-testar` (antes de `/trimui-implementar` ou `/trimui-corrigir`, sem alterações aplicadas ou sem teste no Trimui Smart Pro), **não exibir o questionário completo** — executar a reversão diretamente e registrar no histórico que o port não chegou a ser testado no aparelho.
+   - Nos demais casos (quando houve `/trimui-implementar`, `/trimui-corrigir` ou teste no aparelho), **antes** de restaurar arquivos, apresentar obrigatoriamente o questionário interativo (`ask_question`) com todas as categorias abaixo, cada uma contendo opções clicáveis **`Não`** e **`Sim`** (orientando o usuário a usar o campo aberto `"Outro"` da própria pergunta para escrever a observação / momento em que ocorreu):
      1. **Não abriu / Tela preta** logo ao iniciar? (`Não` / `Sim` + observação)
      2. **Fechou sozinho (crash)** durante a execução? (`Não` / `Sim` + em que parte/momento)
      3. **Travou / Congelou** (precisou forçar saída ou reiniciar)? (`Não` / `Sim` + em que momento)
@@ -26,7 +26,8 @@
 8. **Gerar documentação completa de registro de falha (obrigatório antes/durante a reversão):**
    - Consolidar tudo o que foi trabalhado no port e **todas as soluções que foram tentadas e não deram certo** em:
      - `ERROR_DATABASE.md` e `CHANGELOG.md` dentro da pasta do projeto no `C:\`;
-     - E no arquivo dedicado `../historico_falhas/<id_port>.md` (sem gravar falhas em `TrimuiSmartPro.md`).
+     - **E no arquivo dedicado `../historico_falhas/<id_port>.md`** (sem gravar falhas em `TrimuiSmartPro.md`).
+     - **Se o jogo veio de `/trimui-otimizar-port` (`origem_otimizacao: true` no `PORT_STATE.json` ou `/trimui-otimizar-port` no `CHANGELOG.md`):** registrar também em `../historico_otimizacoes/<id_port>.md` (além de `../historico_falhas/<id_port>.md`) que **a otimização não deu certo (`ERRO / REVERTIDO`)**, guardando o nome do jogo, o FPS tentado (`60`/`30`), as otimizações aplicadas e os logs da falha para estudo futuro.
    - O documento deve conter:
      - Identificação do jogo, engine/runtime e data;
      - Respostas completas do questionário;

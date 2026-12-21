@@ -1,4 +1,4 @@
-# Passo 4 — `/corrigir` (Investigação e Correção de Problemas)
+# Passo 4 — `/trimui-corrigir` (Investigação e Correção de Problemas)
 
 > **Regra:** Não considerar o problema resolvido até que o usuário confirme o funcionamento no Trimui.
 
@@ -7,7 +7,7 @@
 1. Interpretar o erro relatado (comportamento, prints, logs ou mensagens de erro do Trimui).
 2. Analisar os arquivos relacionados.
 3. Investigar a causa do problema.
-4. Consultar `TrimuiSmartPro.md` e `ERROR_DATABASE.md`.
+4. Consultar `TrimuiSmartPro.md`, `ERROR_DATABASE.md` e `../historico_falhas/*.md` (evitando repetir abordagens já comprovadamente falhas, como `.swap` via `losetup` em exFAT no TSP).
 5. Comparar com soluções conhecidas.
 6. Identificar a melhor solução.
 7. Aplicar a alteração necessária.

@@ -1,6 +1,6 @@
-# Passo 10 — `/sugestao` (`/sugestão` — Sugestões de Solução para Ports Pausados ou Desfeitos)
+# Passo 10 — `/trimui-sugestao` (`/trimui-sugestao` — Sugestões de Solução para Ports Pausados ou Desfeitos)
 
-> Use este comando quando quiser revisar ports que foram **pausados** (`/pausar-port`) ou **desfeitos** (`/desfazer`) e receber **novas sugestões de solução** com base no histórico do que deu errado, na base atualizada do `TrimuiSmartPro.md` e em pesquisa técnica.
+> Use este comando quando quiser revisar ports que foram **pausados** (`/trimui-pausar-port`) ou **desfeitos** (`/trimui-desfazer`) e receber **novas sugestões de solução** com base no histórico do que deu errado, na base atualizada do `TrimuiSmartPro.md` e em pesquisa técnica.
 
 ## Processo (Somente Leitura)
 
@@ -22,9 +22,9 @@
 4. **Entregar o plano de sugestões:**
    - **Resumo do bloqueio anterior:** o que já foi tentado e não funcionou (para não repetir caminho morto).
    - **Sugestões práticas de solução** (ordenadas da mais provável para a mais avançada): ajustes de wrapper/ambiente, troca de backend (`GLES` vs `GL4ES`), shims/patches, flags `Box64`, bibliotecas faltantes, otimização de RAM/shaders, etc.
-   - **Como retomar:** se o port estiver pausado, lembrar que basta rodar `/retornar-port` para colocá-lo de volta no `D:\` e testar as sugestões.
+   - **Como retomar:** se o port estiver pausado, lembrar que basta rodar `/trimui-retornar-port` para colocá-lo de volta no `D:\` e testar as sugestões.
 
 ## Regras Críticas
 
-- **Somente leitura:** `/sugestao` não modifica, cria ou exclui nenhum arquivo do port ou do cartão `D:\`.
-- Nunca executar `/retornar-port`, `/corrigir` ou `/implementar` automaticamente sem solicitação do usuário.
+- **Somente leitura:** `/trimui-sugestao` não modifica, cria ou exclui nenhum arquivo do port ou do cartão `D:\`.
+- Nunca executar `/trimui-retornar-port`, `/trimui-corrigir` ou `/trimui-implementar` automaticamente sem solicitação do usuário.

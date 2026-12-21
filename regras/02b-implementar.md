@@ -1,10 +1,14 @@
-# Passo 3 — `/implementar` (Aplicação de Melhorias no Port)
+# Passo 3 — `/trimui-implementar` (Aplicação de Melhorias no Port)
 
-> **Importante:** Este passo ocorre **após `/analisar`** e **antes de `/testar`**, lendo e aplicando diretamente nos arquivos do port em `D:\` (`D:\Roms\PORTS\`, `D:\Data\ports\`, `D:\Imgs\PORTS\`).
+> **Importante:** Este passo ocorre **após `/trimui-analisar`** e **antes de `/trimui-testar`**, lendo e aplicando diretamente nos arquivos do port em `D:\` (`D:\Roms\PORTS\`, `D:\Data\ports\`, `D:\Imgs\PORTS\`).
 
 ## O que Implementar
 
-Aplicar **todas as melhorias técnicas cabíveis** para o jogo rodar no Trimui Smart Pro (com base em `TrimuiSmartPro.md` e no diagnóstico do `/analisar`):
+Aplicar **todas as melhorias técnicas cabíveis** para o jogo rodar no Trimui Smart Pro (com base em `TrimuiSmartPro.md` e no diagnóstico do `/trimui-analisar`):
+
+0. **Dependências Faltantes, Downloads e Adaptação via Docker (conforme `/trimui-analisar`):**
+   - Baixar e instalar todos os arquivos, runtimes e bibliotecas faltantes identificados no `/trimui-analisar` (**prioridade 1:** fontes oficiais; **prioridade 2:** alternativa confiável ou versão mais próxima possível do oficial).
+   - Se for necessário compilar/adaptar alguma biblioteca ou runtime via **Docker** (ex.: `box64` / `.so` travado em `GLIBC <= 2.28`), **confirmar/avisar o usuário antes** para que ele suba o Docker, realizar a compilação, validar com `tsp_elfinfo.py` e instalar no port.
 
 1. **Desempenho, Clock e Memória (obrigatório para todos os ports):**
    - Configurar `scaling_governor=performance`, desbloquear `scaling_max_freq` (até `2000 MHz` / fallback `1800 MHz` via `scaling_available_frequencies`) e definir `governor=performance` em todos os `/sys/class/devfreq/*/governor` graváveis, restaurando os valores originais ao sair (`tsp_cleanup`).
@@ -20,8 +24,13 @@ Aplicar **todas as melhorias técnicas cabíveis** para o jogo rodar no Trimui S
 3. **Controles, Áudio e Acabamento:**
    - Garantir `SDL_GAMECONTROLLERCONFIG_FILE` apontando para `Apps/PortMaster/PortMaster/gamecontrollerdb.txt` (ou local) e mapeamento padrão no `NEXTOSCONTROLLERS.gptk` (sem botões duplicados).
    - Conferir scripts em `LF` sem BOM, compatíveis com POSIX `sh` (BusyBox), e capa `848x1229` em `Imgs/PORTS/` com a legenda padrão.
+   - **Cache/Lista de Ports (`<SD>:\Roms\PORTS\PORTS_cache7.db`):** sempre que `<SD>:\` (`D:\` ou `E:\`) estiver montado e `PORTS_cache7.db` existir, consultar **quantos jogos existem** na tabela `PORTS_roms`, inserir/atualizar a entrada do port implementado (`/mnt/SDCARD/Emus/PORTS/../../Roms/PORTS/<Nome>.sh` e `/mnt/SDCARD/Emus/PORTS/../../Imgs/PORTS/<Nome>.png`) caso ainda não conste, validar `PRAGMA integrity_check = ok` e informar a nova contagem total de jogos no cache.
+
+4. **Ports futuros exclusivamente ARM32 (`armhf`) — Runtime `muGL`:**
+   - Aplicar **somente** quando o executável Linux real for confirmado como **ELF 32-bit ARM (`armhf`)** (`file` / `readelf -h`) e compatível com `System/mugl/run.sh`.
+   - Inspecionar backend gráfico real (`readelf -d`), consultar e reutilizar os arquivos/libs/referências em `C:\Rhuan\ports\aprendizado\aprender-mugl`, isolar bibliotecas privadas ARM32 em pasta do port (`MUGL_PORT_LIBS`, ex.: `host-libs/`), gerar `mugl-launch.sh` via `mugl-port.sh setup` e preservar preparação, controles (`unset SDL_GAMECONTROLLERCONFIG` se `> 65536` bytes) e saves no lançador original (detalhes na seção `6.3` de `TrimuiSmartPro.md`).
 
 ## Registro Obrigatório
 
 - Registrar todas as melhorias aplicadas em `CHANGELOG.md` e atualizar `PORT_STATE.json`.
-- Apresentar um resumo objetivo do que foi implementado e orientar seguir para `/testar`.
+- Apresentar um resumo objetivo do que foi implementado e orientar seguir para `/trimui-testar`.

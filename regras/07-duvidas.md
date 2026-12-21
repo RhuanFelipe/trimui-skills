@@ -1,6 +1,6 @@
-# Passo 7 — `/duvidas` (Consultoria Técnica — Somente Leitura)
+# Passo 7 — `/trimui-duvidas` (Consultoria Técnica — Somente Leitura)
 
-> **Restrição crítica:** O comando `/duvidas` é **exclusivamente consultivo**. Não interrompe nem reinicia a etapa atual do processo.
+> **Restrição crítica:** O comando `/trimui-duvidas` é **exclusivamente consultivo**. Não interrompe nem reinicia a etapa atual do processo.
 
 ## Regras de Funcionamento
 

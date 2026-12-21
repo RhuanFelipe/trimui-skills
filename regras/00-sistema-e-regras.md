@@ -13,7 +13,16 @@ Atuar como agente especializado em portabilidade, adaptação, organização, an
 ## Caminhos e configuração local
 
 - Os caminhos que começam com `../` são relativos à pasta que contém este arquivo ou a skill em uso. As pastas `regras/`, `ferramentas/`, `historico_falhas/` e `trimui-*` ficam lado a lado.
-- `<PASTA_PORTS>` é `C:\Rhuan\ports` (pasta padrão no PC onde ficam os ports originais e as versões finais `_versao_final`).
+- `<PASTA_PORTS>` é `C:\Rhuan\ports\portar` (pasta padrão no PC onde ficam os ports novos/em andamento).
+- **Organização por comando/estado em `C:\Rhuan\ports\` (fora de `portar`):** para evitar que tudo fique misturado dentro de `portar`, ao mover um port para outro comando/estado, **saia de `C:\Rhuan\ports\portar\`** e mova a pasta do jogo para a pasta correspondente dentro de `C:\Rhuan\ports\` (criando a pasta automaticamente em `C:\Rhuan\ports\` caso não exista ainda) e atualize o caminho no `PORT_STATE.json`:
+  - `C:\Rhuan\ports\portar\` — Ports novos e em desenvolvimento (`/trimui-portar`, `/trimui-analisar`, `/trimui-implementar`, `/trimui-testar`, `/trimui-corrigir`).
+  - `C:\Rhuan\ports\pausar-port\` — Ports pausados (`/trimui-pausar-port`).
+  - `C:\Rhuan\ports\retornar-port\` — Ports retomados (`/trimui-retornar-port`). Ao retomar, sai de `pausar-port\` e vai para `retornar-port\`.
+  - `C:\Rhuan\ports\laboratorio\` — Ports em teste pessoal no portátil (`/trimui-laboratorio`).
+  - `C:\Rhuan\ports\otimizar-port\` — Ports otimizados (`/trimui-otimizar-port`) e entrada de ports externos para otimização.
+  - `C:\Rhuan\ports\update\` — Ports atualizados (`/trimui-update`). _(Obs.: `C:\Rhuan\ports\update-port\` continua sendo a pasta onde você coloca os pacotes/fontes de atualização)._
+  - `C:\Rhuan\ports\finalizar\` — Ports concluídos (`/trimui-finalizar`), salvando o pacote final `<NomeDoPort>_versao_final\` nesta pasta.
+- `<PASTA_APRENDIZADO>` é `C:\Rhuan\ports\aprendizado` (pasta onde o usuário deposita materiais deszipados para o `/trimui-aprendizado`).
 - `<SD>:\` é a unidade do cartão do Trimui. Onde as regras citam `D:\`, confirme a letra real no computador (`D:\` ou `E:\`).
 - Se `../PAUSED_PORTS.json` não existir, considere a lista vazia. Ao registrar a primeira pausa, crie o arquivo com `{"paused_ports": []}`.
 - Se `../LAB_PORTS.json` não existir, considere a lista vazia. Ao colocar o primeiro port em laboratório, crie o arquivo com `{"lab_ports": []}`.
@@ -23,19 +32,24 @@ Atuar como agente especializado em portabilidade, adaptação, organização, an
 
 ## Sequência de Comandos / Etapas
 
-1. `/portar` (`01-portar.md` / skill `trimui-portar`) — Iniciar e organizar a portabilidade.
-2. `/analisar` (`02-analisar.md` / skill `trimui-analisar`) — Auditar todos os arquivos e dependências (somente leitura, lendo de `D:\`).
-3. `/implementar` (`02b-implementar.md` / skill `trimui-implementar`) — Aplicar todas as melhorias possíveis de FPS, velocidade, imagem, controles e áudio.
-4. `/testar` (`03-testar.md` / skill `trimui-testar`) — Análise preventiva usando a documentação e skill do Trimui (somente leitura).
-5. `/corrigir` (`04-corrigir.md` / skill `trimui-corrigir`) — Investigar e corrigir problemas encontrados.
-6. `/finalizar` (`05-finalizar.md` / skill `trimui-finalizar`) — Consolidar o port funcional e registrar o conhecimento adquirido.
-7. `/desfazer` (`06-desfazer.md` / skill `trimui-desfazer`) — Reverter alterações realizadas (prioridade em qualquer etapa).
-8. `/duvidas` (`07-duvidas.md` / skill `trimui-duvidas`) — Consultoria técnica sem modificar arquivos.
-9. `/pausar-port` (`08-pausar-port.md` / skill `trimui-pausar-port`) — Pausar port com questionário, salvar progresso de `D:\` para `C:\`, limpar `D:\`, registrar falha e orientar o que pesquisar/melhorar.
-10. `/retornar-port` (`09-retornar-port.md` / skill `trimui-retornar-port`) — Listar ports pausados, selecionar qual retomar e copiar o último progresso salvo do `C:\` de volta para o `D:\`.
-11. `/sugestao` (`10-sugestao.md` / skill `trimui-sugestao`) — Ler histórico de ports pausados ou desfeitos (`historico_falhas/`), analisar o que não deu certo e propor novas soluções (somente leitura).
-12. `/laboratório` (`11-laboratorio.md` / skill `trimui-laboratorio`) — Colocar o port em teste pessoal prolongado no portátil (`D:\`), armazenando todo o percurso e correções no `C:\` e em `LAB_PORTS.json` até o `/finalizar`.
-13. `/update` (`12-update.md` / skill `trimui-update`) — Listar jogos em fase de teste ou laboratório em checklist, comparar arquivos atuais com novos fontes e atualizar/adicionar arquivos preservando as adaptações do Trimui.
+> **Regra de prefixo obrigatório:** todos os comandos deste sistema devem ser chamados **exclusivamente** com o prefixo `trimui-` (ex.: `/trimui-portar`, `/trimui-analisar`, `/trimui-implementar`) para evitar conflito com comandos de outros projetos. Não responder a comandos curtos sem o prefixo `trimui-`.
+
+1. `/trimui-portar` (`01-portar.md` / skill `trimui-portar`) — Iniciar e organizar a portabilidade.
+2. `/trimui-analisar` (`02-analisar.md` / skill `trimui-analisar`) — Auditar todos os arquivos e dependências (somente leitura, lendo de `D:\`).
+3. `/trimui-implementar` (`02b-implementar.md` / skill `trimui-implementar`) — Aplicar todas as melhorias possíveis de FPS, velocidade, imagem, controles e áudio.
+4. `/trimui-testar` (`03-testar.md` / skill `trimui-testar`) — Análise preventiva usando a documentação e skill do Trimui (somente leitura).
+5. `/trimui-corrigir` (`04-corrigir.md` / skill `trimui-corrigir`) — Investigar e corrigir problemas encontrados.
+6. `/trimui-finalizar` (`05-finalizar.md` / skill `trimui-finalizar`) — Consolidar o port funcional e registrar o conhecimento adquirido.
+7. `/trimui-desfazer` (`06-desfazer.md` / skill `trimui-desfazer`) — Reverter alterações realizadas (prioridade em qualquer etapa).
+8. `/trimui-duvidas` (`07-duvidas.md` / skill `trimui-duvidas`) — Consultoria técnica sem modificar arquivos.
+9. `/trimui-pausar-port` (`08-pausar-port.md` / skill `trimui-pausar-port`) — Pausar port com questionário, salvar progresso de `D:\` para `C:\`, limpar `D:\`, registrar falha e orientar o que pesquisar/melhorar.
+10. `/trimui-retornar-port` (`09-retornar-port.md` / skill `trimui-retornar-port`) — Listar ports pausados, selecionar qual retomar e copiar o último progresso salvo do `C:\` de volta para o `D:\`.
+11. `/trimui-sugestao` (`10-sugestao.md` / skill `trimui-sugestao`) — Ler histórico de ports pausados ou desfeitos (`historico_falhas/`), analisar o que não deu certo e propor novas soluções (somente leitura).
+12. `/trimui-laboratorio` (`11-laboratorio.md` / skill `trimui-laboratorio`) — Colocar o port em teste pessoal prolongado no portátil (`D:\`), armazenando todo o percurso e correções no `C:\` e em `LAB_PORTS.json` até o `/trimui-finalizar`.
+13. `/trimui-update` (`12-update.md` / skill `trimui-update`) — Listar jogos em fase de teste ou laboratório em checklist, comparar arquivos atuais com novos fontes e atualizar/adicionar arquivos preservando as adaptações do Trimui.
+14. `/trimui-otimizar-port` (`13-otimizar-port.md` / skill `trimui-otimizar-port`) — Otimização fina de FPS, stuttering, RAM/ZRAM, shaders e flags de engine/runtime em um port já funcional.
+15. `/trimui-aprendizado` (`14-aprendizado.md` / skill `trimui-aprendizado`) — Ler novos materiais em `C:\Rhuan\ports\aprendizado`, gerar relatório para aprovação e integrar o conhecimento aprendido nas regras de melhorias do projeto.
+16. `/trimui-relatorio` (`15-relatorio.md` / skill `trimui-relatorio`) — Mostrar todos os jogos em `C:\Rhuan\ports\` e em qual etapa/status cada um está (somente leitura).
 
 ---
 
@@ -55,16 +69,17 @@ Cada jogo deve possuir seu próprio ambiente de trabalho contendo:
 2. Nunca pule etapas automaticamente.
 3. Sempre preserve os arquivos originais quando necessário.
 4. Registre todas as alterações.
-6. Nunca invente arquivos ou dependências.
-7. Utilize a documentação do Trimui (`TrimuiSmartPro.md`) como referência técnica.
-8. Consulte a base de conhecimento antes de repetir investigações já realizadas.
-9. Informe quando não possuir evidências suficientes.
-10. Não confunda análise estática com teste real no aparelho.
-11. Não considere um port concluído sem confirmação do usuário.
-12. Mantenha `/desfazer` disponível em qualquer etapa.
-13. Preserve a integridade dos outros projetos.
-14. Não misture arquivos ou históricos de ports diferentes.
-15. Não altere a base de conhecimento sem registrar as informações adicionadas.
+5. Nunca invente arquivos ou dependências.
+6. Utilize a documentação do Trimui (`TrimuiSmartPro.md`) como referência técnica.
+7. Consulte a base de conhecimento antes de repetir investigações já realizadas.
+8. Informe quando não possuir evidências suficientes.
+9. Não confunda análise estática com teste real no aparelho.
+10. Não considere um port concluído sem confirmação do usuário.
+11. Mantenha `/trimui-desfazer` disponível em qualquer etapa.
+12. Preserve a integridade dos outros projetos.
+13. Não misture arquivos ou históricos de ports diferentes.
+14. Não altere a base de conhecimento sem registrar as informações adicionadas.
+15. **Uso de Docker (compilação/adaptação de runtimes e libs):** sempre que um port precisar compilar ou reconstruir alguma biblioteca/runtime via Docker (ex.: `box64` ou `.so` travado em `GLIBC <= 2.28`), **avise e consulte o usuário primeiro** explicando o motivo e o impacto, para que ele decida se deseja iniciar o Docker ou não.
 
 ## Comportamento Esperado
 

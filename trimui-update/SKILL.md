@@ -1,7 +1,7 @@
 ---
 name: trimui-update
 description: >-
-  Use this skill when the user invokes /update or asks to update a Trimui port with new source
+  Use this skill when the user invokes /trimui-update or asks to update a Trimui port with new source
   files or patches ("update", "atualizar port", "atualizar fontes", "adicionar arquivos novos").
   Lists games currently in test or laboratory phase and available update packages in
   C:\Rhuan\ports\update-port in a checklist, waits for the user to confirm which game and when
@@ -11,7 +11,7 @@ description: >-
   and PORT_STATE.json.
 ---
 
-# Trimui — Update (`/update`)
+# Trimui — Update (`/trimui-update`)
 
 > Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
 
@@ -32,9 +32,9 @@ Siga integralmente as regras de:
    - Separar em: **arquivos novos**, **fontes atualizados**, **arquivos idênticos** e **adaptações exclusivas do Trimui**; em caso de conflito com arquivo customizado no `CHANGELOG.md`, perguntar via `ask_question` antes de sobrescrever.
 3. **Backup e aplicação:**
    - Salvar snapshot dos arquivos substituídos em `<pasta_do_port_no_C>\BACKUP\pre_update_<timestamp>\` (preservando `BACKUP/` e `_backup_original/`).
-   - Atualizar os fontes modificados e adicionar os arquivos novos diretamente no port no disco `D:\` ou `E:\` (seguindo a estrutura aprendida do port) e sincronizar com a pasta de trabalho no `C:\`.
+   - Atualizar os fontes modificados e adicionar os arquivos novos diretamente no port no disco `D:\` ou `E:\` (seguindo a estrutura aprendida do port), criar `C:\Rhuan\ports\update\` se não existir e mover/sincronizar a pasta do port para `C:\Rhuan\ports\update\<id_port>\`.
 4. **Registrar histórico e orientar retorno ao laboratório:**
    - Atualizar `PORT_STATE.json` (`status: "ATUALIZADO_AGUARDANDO_LABORATORIO"`), `CHANGELOG.md` e (se já estava em laboratório) `LABORATORIO_PERCURSO.md` e `../LAB_PORTS.json` (`status_lab: "AGUARDANDO_REENTRADA_LAB"`).
-   - Entregar o relatório final com o que foi adicionado, atualizado, preservado, o caminho do backup e orientar que **após o `/update` é necessário mandar o jogo novamente para `/laboratorio`** (ou rodar `/analisar`/`/testar` antes, se houver mudança de binários/libs).
+   - Entregar o relatório final com o que foi adicionado, atualizado, preservado, o caminho do backup e orientar que **após o `/trimui-update` é necessário mandar o jogo novamente para `/trimui-laboratorio`** (ou rodar `/trimui-analisar`/`/trimui-testar` antes, se houver mudança de binários/libs).
 
-**Regra crítica:** Nunca aplicar updates antes de o usuário escolher o jogo no checklist e confirmar quando atualizar; nunca sobrescrever adaptações do Trimui sem aviso e nunca rodar `/laboratorio`, `/analisar`, `/testar`, `/corrigir` ou `/finalizar` automaticamente.
+**Regra crítica:** Nunca aplicar updates antes de o usuário escolher o jogo no checklist e confirmar quando atualizar; nunca sobrescrever adaptações do Trimui sem aviso e nunca rodar `/trimui-laboratorio`, `/trimui-analisar`, `/trimui-testar`, `/trimui-corrigir` ou `/trimui-finalizar` automaticamente.

@@ -1,6 +1,6 @@
-# Passo 3 — `/testar` (Análise Preventiva com Base na Skill e Documentação)
+# Passo 3 — `/trimui-testar` (Análise Preventiva com Base na Skill e Documentação)
 
-> **Importante:** Não afirmar que um teste foi executado no hardware quando apenas realizou análise estática no PC. **Não** aplicar correções automaticamente — aguardar `/corrigir`.
+> **Importante:** Não afirmar que um teste foi executado no hardware quando apenas realizou análise estática no PC. **Não** aplicar correções automaticamente — aguardar `/trimui-corrigir`.
 
 ## O que Verificar
 

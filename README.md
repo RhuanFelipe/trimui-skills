@@ -92,6 +92,7 @@ No Claude Code, digite o nome da skill (`/trimui-portar`). No Antigravity, peça
 | `/trimui-retornar-port` | Retomar um port pausado |
 | `/trimui-sugestao` | Receber ideias para um port que falhou |
 | `/trimui-update` | Atualizar fontes ou adicionar arquivos novos em ports em teste ou laboratório |
+| `/trimui-otimizar-port` | Melhorar FPS, reduzir engasgos, ajustar RAM/ZRAM e gráficos de um port já funcional |
 
 ### Exemplo
 

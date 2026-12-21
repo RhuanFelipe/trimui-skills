@@ -1,8 +1,8 @@
-# Passo 12 — `/update` (Atualizar Fontes e Adicionar Arquivos Novos em Ports em Teste/Laboratório)
+# Passo 12 — `/trimui-update` (Atualizar Fontes e Adicionar Arquivos Novos em Ports em Teste/Laboratório)
 
-> Use `/update` quando um jogo que já está em **fase de teste ou laboratório** receber uma atualização do jogo original (novos arquivos, patches, assets, scripts ou binários atualizados) e você quiser comparar com os arquivos atuais do port e aplicar apenas o que mudou ou foi adicionado, sem perder as adaptações feitas para o Trimui.
+> Use `/trimui-update` quando um jogo que já está em **fase de teste ou laboratório** receber uma atualização do jogo original (novos arquivos, patches, assets, scripts ou binários atualizados) e você quiser comparar com os arquivos atuais do port e aplicar apenas o que mudou ou foi adicionado, sem perder as adaptações feitas para o Trimui.
 
-## Fluxo Obrigatório ao Acionar `/update`
+## Fluxo Obrigatório ao Acionar `/trimui-update`
 
 ### 1. Listar Updates em `C:\Rhuan\ports\update-port` e Perguntar para Qual Jogo Aplicar
 
@@ -52,35 +52,37 @@ Quando o usuário confirmar o jogo e o pacote em `C:\Rhuan\ports\update-port`:
 1. **Snapshot pré-update (obrigatório antes de sobrescrever):**
    - Salvar cópia dos arquivos que serão substituídos em `<pasta_do_port_no_C>\BACKUP\pre_update_<YYYYMMDD_HHMMSS>\`.
    - Nunca apagar `BACKUP/` ou `_backup_original/`.
-2. **Aplicar alterações no disco `D:\` ou `E:\` e sincronizar no `C:\`:**
-   - Copiar os **arquivos novos** e atualizar os **fontes modificados** (aprovados) no caminho correto do port no cartão SD (`D:\Data\ports\<id>\` ou `E:\Data\ports\<id>\`) seguindo a estrutura e aprendizado de instalação do port (`TrimuiSmartPro.md` + `CHANGELOG.md`), mantendo também a pasta de trabalho no `C:\` sincronizada.
+2. **Aplicar alterações no disco `D:\` ou `E:\` e mover para `C:\Rhuan\ports\update\`:**
+   - Criar a pasta `C:\Rhuan\ports\update\` automaticamente caso ainda não exista (fora de `portar/` e separada de `C:\Rhuan\ports\update-port\`, que é a entrada dos pacotes de atualização).
+   - Mover a pasta do port no `C:\` (ex.: de `portar/` ou `laboratorio/`) para `C:\Rhuan\ports\update\<id_port>\` (preservando `BACKUP/` e `_backup_original/`).
+   - Copiar os **arquivos novos** e atualizar os **fontes modificados** (aprovados) no caminho correto do port no cartão SD (`D:\Data\ports\<id>\` ou `E:\Data\ports\<id>\`) seguindo a estrutura e aprendizado de instalação do port (`TrimuiSmartPro.md` + `CHANGELOG.md`), mantendo também `C:\Rhuan\ports\update\<id_port>\` sincronizada.
    - Nunca copiar arquivos temporários/lixo ou sobrescrever `PORT_STATE.json`, `CHANGELOG.md`, `ERROR_DATABASE.md`, `LABORATORIO_PERCURSO.md` ou o launcher `.sh` sem necessidade.
 
 ---
 
 ### 4. Atualizar Registros e Histórico
 
-1. **`PORT_STATE.json`:** atualizar `ultimo_comando: "/update"`, `etapa_atual: "update"`, `status: "ATUALIZADO_AGUARDANDO_LABORATORIO"`, `data_ultima_operacao` e resumo da atualização.
-2. **`CHANGELOG.md`:** registrar a entrada de `/update` listando todos os **arquivos adicionados**, **arquivos atualizados**, **arquivos preservados por conflito** e o caminho do backup criado.
+1. **`PORT_STATE.json`:** atualizar `ultimo_comando: "/trimui-update"`, `etapa_atual: "update"`, `status: "ATUALIZADO_AGUARDANDO_LABORATORIO"`, `data_ultima_operacao` e resumo da atualização.
+2. **`CHANGELOG.md`:** registrar a entrada de `/trimui-update` listando todos os **arquivos adicionados**, **arquivos atualizados**, **arquivos preservados por conflito** e o caminho do backup criado.
 3. **Se o jogo já estiver em `../LAB_PORTS.json` e `LABORATORIO_PERCURSO.md`:**
    - Atualizar `last_updated` e `status_lab: "AGUARDANDO_REENTRADA_LAB"` em `../LAB_PORTS.json`.
    - Acrescentar a seção da atualização em `LABORATORIO_PERCURSO.md` para manter a rastreabilidade completa dos testes.
-4. **Não** gravar na tabela definitiva de `TrimuiSmartPro.md` (isso só ocorre no `/finalizar`).
+4. **Não** gravar na tabela definitiva de `TrimuiSmartPro.md` (isso só ocorre no `/trimui-finalizar`).
 
 ---
 
-### 5. Relatório Final e Próximo Passo Obrigatório (`/laboratorio`)
+### 5. Relatório Final e Próximo Passo Obrigatório (`/trimui-laboratorio`)
 
 Apresentar ao usuário:
 
 - Resumo dos arquivos **adicionados** e **atualizados**;
 - Arquivos **preservados** (adaptações do Trimui / conflitos mantidos);
 - Local do backup pré-update;
-- **Próximo passo obrigatório:** após o `/update`, o jogo precisa ser enviado novamente para `/laboratorio` (para consolidar o novo snapshot e percurso de testes no portátil). Se houve mudança em binários, bibliotecas ou scripts, recomendar rodar `/analisar` ou `/testar` antes de mandar para o `/laboratorio` — sempre aguardando o comando explícito do usuário, sem executar nenhuma etapa automaticamente.
+- **Próximo passo obrigatório:** após o `/trimui-update`, o jogo precisa ser enviado novamente para `/trimui-laboratorio` (para consolidar o novo snapshot e percurso de testes no portátil). Se houve mudança em binários, bibliotecas ou scripts, recomendar rodar `/trimui-analisar` ou `/trimui-testar` antes de mandar para o `/trimui-laboratorio` — sempre aguardando o comando explícito do usuário, sem executar nenhuma etapa automaticamente.
 
 ## Regras Críticas
 
 - Sempre listar os jogos em teste/laboratório em **checklist** primeiro e aguardar o usuário dizer qual jogo e quando atualizar.
 - Nunca apagar `BACKUP/` ou `_backup_original/`.
 - Nunca sobrescrever silenciosamente adaptações do Trimui registradas no `CHANGELOG.md`.
-- Nunca executar `/laboratorio`, `/analisar`, `/testar`, `/corrigir` ou `/finalizar` automaticamente após o `/update` — apenas orientar o usuário a rodar `/laboratorio` em seguida.
+- Nunca executar `/trimui-laboratorio`, `/trimui-analisar`, `/trimui-testar`, `/trimui-corrigir` ou `/trimui-finalizar` automaticamente após o `/trimui-update` — apenas orientar o usuário a rodar `/trimui-laboratorio` em seguida.

@@ -1,13 +1,13 @@
 ---
 name: trimui-desfazer
 description: >-
-  Use this skill when the user invokes /desfazer or asks to revert/undo changes made to a
+  Use this skill when the user invokes /trimui-desfazer or asks to revert/undo changes made to a
   Trimui port ("desfazer", "reverter", "voltar backup"). Has priority over any stage, restores
   files from BACKUP/ using CHANGELOG.md/PORT_STATE.json, never deletes backups or original
   game files, and verifies restoration integrity.
 ---
 
-# Trimui — Desfazer (`/desfazer`)
+# Trimui — Desfazer (`/trimui-desfazer`)
 
 > Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
 
@@ -18,8 +18,8 @@ Siga integralmente as regras de:
 ## Procedimento (Prioridade Máxima)
 
 1. **Questionário antes de reverter (pular se não houve teste no aparelho):**
-   - **Exceção:** se o `/desfazer` for chamado logo após `/portar`, `/analisar` ou `/testar` (sem `/implementar` ou `/corrigir` e sem teste no Trimui), **pular o questionário completo**, executar a reversão diretamente e registrar que o jogo não foi testado no aparelho.
-   - Caso contrário (após `/implementar`, `/corrigir` ou teste no Trimui), usar `ask_question` para perguntar ao usuário cada sintoma com opções clicáveis **`Não`** e **`Sim`** (e campo aberto `"Outro"` para observação/momento exato):
+   - **Exceção:** se o `/trimui-desfazer` for chamado logo após `/trimui-portar`, `/trimui-analisar` ou `/trimui-testar` (sem `/trimui-implementar` ou `/trimui-corrigir` e sem teste no Trimui), **pular o questionário completo**, executar a reversão diretamente e registrar que o jogo não foi testado no aparelho.
+   - Caso contrário (após `/trimui-implementar`, `/trimui-corrigir` ou teste no Trimui), usar `ask_question` para perguntar ao usuário cada sintoma com opções clicáveis **`Não`** e **`Sim`** (e campo aberto `"Outro"` para observação/momento exato):
    - Não abriu / Tela preta ao iniciar;
    - Fechou sozinho (crash) e em que parte;
    - Travou / Congelou e em que momento;

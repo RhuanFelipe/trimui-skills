@@ -1,6 +1,8 @@
-# Passo 2 — `/analisar` (Auditoria Completa do Port)
+# Passo 2 — `/trimui-analisar` (Auditoria Completa do Port)
 
-> **Importante:** A análise **não deve modificar nenhum arquivo**. O objetivo é somente inspecionar e apresentar um diagnóstico.
+> **Importante:** A análise é **somente leitura** (não altera arquivos do port, não baixa e não sobe Docker). Ela avalia o port, tira o **Percentual de Acerto (`0%` a `100%`)**, identifica exatamente o que está faltando e **verifica/avisa no resumo** se é possível resolver baixando arquivos/libs (oficiais ou alternativa mais próxima) e/ou adaptando via **Docker** (para o usuário decidir se sobe o Docker).  
+> - **Se tiver como baixar/adaptar:** orientar o usuário a executar **`/trimui-implementar`**, onde será feita toda a instalação e adaptação.  
+> - **Se não tiver como baixar/adaptar:** orientar o usuário a escolher entre **`/trimui-desfazer`** ou **`/trimui-pausar-port`**.
 
 ## O que Verificar
 
@@ -9,9 +11,14 @@
 - Se a estrutura de pastas (`Roms/PORTS`, `Data/ports/<id>`, `Imgs/PORTS`) e os caminhos estão corretos.
 - Se existem arquivos duplicados ou desnecessários.
 
-### Executáveis e dependências
+### Executáveis, dependências e viabilidade de solução
 - Se o executável principal e as bibliotecas necessárias estão disponíveis.
 - Se existem dependências externas e se as versões (`GLIBC_*`, arquitetura `aarch64`/`armhf`) são compatíveis (usar `tsp_elfinfo.py` ou `readelf`).
+- **Verificação de viabilidade (sem baixar/compilar ainda):** para cada arquivo/lib/runtime ausente ou incompatível (ex.: `box64`, `gl4es.aarch64`, `.so` com `GLIBC > 2.28`), verificar e informar claramente no relatório:
+  1. Se **há como baixar** (indicando fonte oficial primeiro, ou alternativa mais próxima caso o oficial não exista);
+  2. Se **há como adaptar/compilar via Docker** (ex.: cross-compile em `debian:buster` para `GLIBC <= 2.28`), avisando o usuário para ele decidir se quer subir o Docker na hora de implementar;
+  3. Se **não há solução viável** → oferecer claramente `/trimui-desfazer` ou `/trimui-pausar-port`.
+  4. Se **há solução viável** → orientar claramente a seguir para **`/trimui-implementar`**.
 
 ### Configurações
 - Se os scripts de inicialização (`LF`, sem BOM, POSIX `sh`) e arquivos de configuração estão presentes e corretos.
@@ -19,6 +26,7 @@
 - Se as configurações estão adequadas ao Trimui (`Emus/PORTS/launch.sh`, `LD_LIBRARY_PATH`, resolução `1280x720`, controles).
 
 ### Compatibilidade e Classificação de Origem (Obrigatório)
+- **Consulta obrigatória ao histórico de falhas (`../historico_falhas/*.md`):** antes de fechar o diagnóstico e o Percentual de Acerto, consultar sempre os relatórios em `../historico_falhas/` para verificar se a mesma engine/adaptador, padrão de memória (> 1 GB RAM sem `zram0`), driver PowerVR ou flag já falhou em ports anteriores, ajustando a probabilidade estimada e antecipando os ajustes necessários.
 - Possíveis incompatibilidades com o sistema, arquitetura, resolução/proporção de tela, controles e desempenho.
 - **Identificar explicitamente dois pontos críticos de origem:**
   1. **É Pocket Native?** (ex.: wrapper/recompilação fechada vinda de ecossistema Pocket ou handhelds 4:3, com hooks proprietários de display/blit ou pacotes travados por SHA-256).
@@ -46,3 +54,4 @@ Apresentar separado em:
    - `APROVADO`: estrutura aparentemente completa.
    - `APROVADO COM RESSALVAS`: existem pontos que precisam de atenção.
    - `REPROVADO`: existem problemas que impedem o prosseguimento.
+   - **Bloco final obrigatório (leitura rápida):** manter todas as inconsistências detalhadas nas seções acima, mas **encerrar sempre a resposta** (tanto em `/trimui-analisar` quanto ao concluir uma implementação/ajuste de port) com um resumo final curto e explícito contendo o **Percentual de Acerto total (`XX%`) e o status (`APROVADO`, `APROVADO COM RESSALVAS` ou `REPROVADO`)**, para que o usuário veja o resultado imediatamente sem precisar ler todo o relatório.

@@ -1,15 +1,26 @@
 {
   "lab_ports": [
     {
-      "port_id": "bladechimera",
-      "project_name": "Blade Chimera",
-      "pc_dir": "C:\\Rhuan\\ports\\BLADE CHIMERA",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Blade Chimera.sh",
-      "sd_data_dir": "D:\\Data\\ports\\bladechimera",
-      "sd_cover": "D:\\Imgs\\PORTS\\Blade Chimera.png",
+      "port_id": "20xx",
+      "project_name": "20XX",
+      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\20XX",
+      "sd_wrapper": "E:\\Roms\\PORTS\\20XX.sh",
+      "sd_data_dir": "E:\\Data\\ports\\20xx",
+      "sd_cover": "E:\\Imgs\\PORTS\\20XX.png",
       "status_lab": "EM_LABORATORIO",
-      "entered_at": "2026-12-14T21:43:00-03:00",
-      "last_updated": "2026-12-15T08:57:00-03:00"
+      "entered_at": "2026-12-16T10:22:00-03:00",
+      "last_updated": "2026-12-16T10:22:00-03:00"
+    },
+    {
+      "port_id": "freedomplanet",
+      "project_name": "Freedom Planet",
+      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Freedom Planet",
+      "sd_wrapper": "E:\\Roms\\PORTS\\Freedom Planet.sh",
+      "sd_data_dir": "E:\\Data\\ports\\freedomplanet",
+      "sd_cover": "E:\\Imgs\\PORTS\\Freedom Planet.png",
+      "status_lab": "EM_LABORATORIO",
+      "entered_at": "2026-12-19T14:30:00-03:00",
+      "last_updated": "2026-12-19T14:30:00-03:00"
     }
   ]
 }

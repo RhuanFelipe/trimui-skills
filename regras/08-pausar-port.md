@@ -1,10 +1,14 @@
-# Passo 8 — `/pausar-port` (Pausar Port, Salvar Progresso no `C:\` e Limpar `D:\`)
+# Passo 8 — `/trimui-pausar-port` (Pausar Port, Salvar Progresso no `C:\` e Limpar `D:\`)
 
-> Use este comando quando um port estiver dando trabalho, travado em algum erro ou precisar ser pausado sem perder o progresso feito até o momento. Diferente do `/desfazer` (que reverte para o backup original), o `/pausar-port` **salva o estado atual do desenvolvimento no `C:\`**, **limpa o port do cartão `D:\`**, **registra o que deu errado** e **entrega um plano técnico de pesquisa e próximos passos**.
+> Use este comando quando um port estiver dando trabalho, travado em algum erro ou precisar ser pausado sem perder o progresso feito até o momento. Diferente do `/trimui-desfazer` (que reverte para o backup original), o `/trimui-pausar-port` **salva o estado atual do desenvolvimento no `C:\`**, **limpa o port do cartão `D:\`**, **registra o que deu errado** e **entrega um plano técnico de pesquisa e próximos passos**.
 
 ## Processo de Pausa
 
-1. **Questionário de Diagnóstico Obrigatório (mesmo formato do `/desfazer`):**
+0. **Seleção obrigatória do port a pausar (sempre primeiro):**
+   - Escanear **todas** as pastas de trabalho ativas em `C:\Rhuan\ports\` (`portar\`, `retornar-port\`, `laboratorio\`, `otimizar-port\`, `update\`) e checar `<SD>:\Data\ports\` (`D:\` ou `E:\`).
+   - Exibir os ports encontrados com sua pasta/etapa atual via `ask_question` e **aguardar o usuário escolher qual port deseja pausar**. Nunca presumir o port em uso (mesmo que tenha sido trabalhado nesta conversa).
+
+1. **Questionário de Diagnóstico Obrigatório (mesmo formato do `/trimui-desfazer`):**
    - Antes de mover ou apagar qualquer arquivo, apresentar obrigatoriamente o questionário interativo (`ask_question`) com todas as categorias abaixo, cada uma contendo opções clicáveis **`Não`** e **`Sim`** (orientando o usuário a usar o campo aberto `"Outro"` da própria pergunta para escrever a observação / momento em que ocorreu):
      1. **Não abriu / Tela preta** logo ao iniciar? (`Não` / `Sim` + observação)
      2. **Fechou sozinho (crash)** durante a execução? (`Não` / `Sim` + em que parte/momento)
@@ -21,10 +25,11 @@
    - Identificar o port atual em `D:\` (`D:\Roms\PORTS\<Nome>.sh`, `D:\Data\ports\<id>\`, `D:\Imgs\PORTS\<Nome>.png`) e a pasta de trabalho/origem correspondente no `C:\` (via `PORT_STATE.json` ou confirmando com o usuário caso não esteja registrada).
    - Consultar logs recentes no `D:\` (ex.: `logs/tsp-launch.log`, `log.txt`, `runs/latest`, `/tmp/*`) antes de remover de `D:\`.
 
-3. **Salvar o progresso atual do `D:\` para o `C:\`:**
-   - Preservar intactos `BACKUP/` e `_backup_original/` na pasta do projeto no `C:\`.
-   - Copiar todo o desenvolvimento atual do port que está em `D:\` (`Roms/PORTS/<Nome>.sh`, `Data/ports/<id>/`, `Imgs/PORTS/<Nome>.png`) para a pasta do projeto no `C:\`, substituindo a versão anterior do trabalho em andamento para manter exatamente o ponto em que o port parou.
-   - **Validar obrigatoriamente** a integridade dos arquivos copiados no `C:\` antes de apagar qualquer coisa no `D:\`.
+3. **Salvar o progresso atual do `D:\` para `C:\Rhuan\ports\pausar-port\<id_port>\`:**
+   - Criar a pasta `C:\Rhuan\ports\pausar-port\` automaticamente caso ainda não exista (fora de `portar/`).
+   - Se a pasta do port estava em `C:\Rhuan\ports\portar\<id_port>\` (ou em outra pasta de estado em `C:\Rhuan\ports\`), **mover** a pasta do projeto (preservando `BACKUP/` e `_backup_original/`) para `C:\Rhuan\ports\pausar-port\<id_port>\`.
+   - Copiar todo o desenvolvimento atual do port que está em `D:\` (`Roms/PORTS/<Nome>.sh`, `Data/ports/<id>/`, `Imgs/PORTS/<Nome>.png`) para `C:\Rhuan\ports\pausar-port\<id_port>\`, mantendo exatamente o ponto em que o port parou.
+   - **Validar obrigatoriamente** a integridade dos arquivos copiados em `C:\Rhuan\ports\pausar-port\<id_port>\` antes de apagar qualquer coisa no `D:\`.
 
 4. **Remover o port do cartão `D:\`:**
    - Excluir **apenas** os arquivos deste port no `D:\` (`D:\Roms\PORTS\<Nome>.sh`, `D:\Data\ports\<id>\`, `D:\Imgs\PORTS\<Nome>.png`).
@@ -32,7 +37,7 @@
 
 5. **Registrar o estado e o diagnóstico:**
    - Atualizar `PORT_STATE.json` (status `PAUSADO`, etapa atual, motivo/sintomas, caminho salvo no `C:\`).
-   - Registrar o port pausado no índice central `../PAUSED_PORTS.json` (com `id_port`, `nome_jogo`, `caminho_c`, `pausado_em`, `etapa_anterior` e `resumo_problema`) para que o comando `/retornar-port` possa listá-lo.
+   - Registrar o port pausado no índice central `../PAUSED_PORTS.json` (com `id_port`, `nome_jogo`, `caminho_c`, `pausado_em`, `etapa_anterior` e `resumo_problema`) para que o comando `/trimui-retornar-port` possa listá-lo.
    - Registrar em `CHANGELOG.md` e `ERROR_DATABASE.md` do projeto, **e** gerar/atualizar o relatório completo em `../historico_falhas/<id_port>.md` contendo:
      - Identificação do jogo, engine/runtime e data da pausa;
      - Todas as respostas do questionário;

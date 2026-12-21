@@ -1,13 +1,13 @@
 ---
 name: trimui-corrigir
 description: >-
-  Use this skill when the user invokes /corrigir or reports a bug, crash, black screen, log,
+  Use this skill when the user invokes /trimui-corrigir or reports a bug, crash, black screen, log,
   audio/input issue, or slowdown on a Trimui port ("corrigir", "consertar", "não abre", "travou").
   Applies targeted fixes based on TrimuiSmartPro.md, logs changes in CHANGELOG.md/PORT_STATE.json,
   and asks for hardware re-testing.
 ---
 
-# Trimui — Corrigir (`/corrigir`)
+# Trimui — Corrigir (`/trimui-corrigir`)
 
 > Os caminhos que começam com `../` partem da pasta desta skill. Antes de agir, leia a seção "Caminhos e configuração local" de `../regras/00-sistema-e-regras.md`.
 
