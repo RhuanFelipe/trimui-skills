@@ -8,21 +8,22 @@ Diferente do `/trimui-pausar-port` (que remove o jogo de `D:\` por erro) e do `/
 
 ## Fluxo Inicial ao Acionar `/trimui-laboratorio`
 
+- **Cartão SD (`D:\` / `E:\`) opcional:** o usuário **não precisa** conectar o cartão de memória para registrar um jogo em laboratório ou informar o resultado depois. Se o cartão não estiver conectado, trabalhar normalmente com os dados e histórico em `C:\Rhuan\ports\` e com o nome/jogo informado pelo usuário.
 - Verificar `../LAB_PORTS.json` (criando `{"lab_ports": []}` se não existir).
-- Se já existirem jogos em `../LAB_PORTS.json` **e** também houver um port ativo em `D:\` (ou se o usuário não especificou na mensagem), usar **`ask_question`** para perguntar o que deseja fazer:
+- Se já existirem jogos em `../LAB_PORTS.json` **e** o usuário não especificou na mensagem, usar **`ask_question`** para perguntar o que deseja fazer:
   - **Registrar feedback** de um dos jogos já em laboratório (listando cada jogo de `../LAB_PORTS.json`, ex.: `Mario`, `Sonic`, `Zelda`);
-  - **Colocar um novo jogo em laboratório** (o port atual em `D:\`).
+  - **Colocar um novo jogo em laboratório** (selecionando entre os jogos em teste registrados em `../TESTING_PORTS.json`, os ports em `C:\Rhuan\ports\` ou o port ativo em `<SD>:\` se conectado).
 
 ---
 
 ## Modo A — Colocar um Novo Jogo em Laboratório
 
-1. **Identificar o port atual (`D:\` e `C:\`):**
-   - Identificar o jogo em `D:\` (`D:\Roms\PORTS\<Nome>.sh`, `D:\Data\ports\<id>\`, `D:\Imgs\PORTS\<Nome>.png`) e sua pasta de trabalho no `C:\` (via `PORT_STATE.json` ou confirmando com o usuário).
-   - **Não remover** o jogo de `D:\` (ele permanecerá no portátil para o teste pessoal do usuário).
+1. **Identificar o port atual (`C:\` e `<SD>:\` se conectado):**
+   - Identificar a pasta de trabalho do jogo no `C:\` (via `PORT_STATE.json` ou escolha do usuário). Se o cartão `<SD>:\` (`D:\` ou `E:\`) estiver montado, identificar também os arquivos no cartão (`Roms/PORTS/<Nome>.sh`, `Data/ports/<id>/`, `Imgs/PORTS/<Nome>.png`) — **sem remover** o jogo do cartão e **sem exigir** que o cartão esteja conectado.
+   - Se o cartão **não** estiver conectado, prosseguir usando apenas os arquivos e históricos já salvos em `C:\Rhuan\ports\`.
 
 2. **Coletar e consolidar todo o percurso do port até o momento:**
-   - Ler `PORT_STATE.json`, `CHANGELOG.md` e `ERROR_DATABASE.md` do projeto, além de logs recentes no `D:\` (`tsp-launch.log`, `log.txt`, `runs/latest`).
+   - Ler `PORT_STATE.json`, `CHANGELOG.md` e `ERROR_DATABASE.md` do projeto (e logs recentes no `<SD>:\`, caso o cartão esteja conectado).
    - Consolidar:
      - Todas as etapas já percorridas (`/trimui-portar`, `/trimui-analisar`, `/trimui-implementar`, `/trimui-testar`, `/trimui-corrigir`, etc.);
      - Todas as correções aplicadas, arquivos modificados (`.sh`, binários, shaders, configs, `gptk`), bibliotecas/shims/runtimes adicionados e variáveis/flags testadas;
@@ -31,7 +32,7 @@ Diferente do `/trimui-pausar-port` (que remove o jogo de `D:\` por erro) e do `/
 3. **Salvar snapshot de segurança e mover para `C:\Rhuan\ports\laboratorio\`:**
    - Criar a pasta `C:\Rhuan\ports\laboratorio\` automaticamente caso ainda não exista (fora de `portar/`).
    - Se o projeto estava em `C:\Rhuan\ports\portar\<id_port>\` (ou em outra pasta de estado), **mover** a pasta do projeto para `C:\Rhuan\ports\laboratorio\<id_port>\` (preservando `BACKUP/` e `_backup_original/` intactos).
-   - Sincronizar os arquivos atuais do port de `D:\` para `C:\Rhuan\ports\laboratorio\<id_port>\`.
+   - Se o cartão `<SD>:\` estiver conectado, sincronizar os arquivos atuais do port do cartão para `C:\Rhuan\ports\laboratorio\<id_port>\`.
    - Gerar/atualizar `C:\Rhuan\ports\laboratorio\<id_port>\LABORATORIO_PERCURSO.md` contendo toda a linha do tempo, etapas, alterações, correções e seção aberta para feedbacks do laboratório.
 
 4. **Atualizar controle do projeto e índice central de laboratório:**

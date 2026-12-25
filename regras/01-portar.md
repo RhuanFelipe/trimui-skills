@@ -22,7 +22,7 @@
 ## Regras
 
 - Ao listar os ports disponíveis em `<PASTA_PORTS>`, listar e sugerir **apenas pastas (diretórios)** — nunca sugerir arquivos compactados (`.zip`, `.rar`, `.7z`, etc.).
-- Não excluir arquivos originais.
+- **Limpeza obrigatória após copiar para o Trimui:** após validar que o port foi copiado corretamente para o cartão SD (`<SD>:\Data\ports\<id>\`, `<SD>:\Roms\PORTS\<Nome>.sh`, `<SD>:\Imgs\PORTS\<Nome>.png`), **excluir a pasta do jogo de `C:\Rhuan\ports\portar\`**, manter `PORT_STATE.json`, `CHANGELOG.md` e `ERROR_DATABASE.md` dentro de `<SD>:\Data\ports\<id>\` e **registrar o jogo em `../TESTING_PORTS.json`**.
 - Não substituir arquivos existentes sem autorização.
 - Não inventar arquivos ou dependências.
 - Não modificar arquivos desnecessariamente.

@@ -20,11 +20,11 @@ Siga integralmente as regras de:
 
 ## Procedimento
 
-1. **Verificar contexto (`../LAB_PORTS.json` e `D:\`):** se já houver jogos em laboratório e o usuário não tiver especificado na mensagem, usar `ask_question` para saber se deseja **colocar um novo jogo em laboratório** ou **dar feedback de um jogo já em laboratório** (listando-os).
+1. **Verificar contexto (`../LAB_PORTS.json`, `../TESTING_PORTS.json` e `C:\` / `<SD>:\` opcional):** o cartão SD (`D:\` ou `E:\`) **não é obrigatório** no `/trimui-laboratorio` — ler `../TESTING_PORTS.json` (jogos em teste no SD) e `C:\Rhuan\ports\` para listar e selecionar o jogo mesmo sem o cartão conectado. Se já houver jogos em laboratório e o usuário não tiver especificado na mensagem, usar `ask_question` para saber se deseja **colocar um novo jogo em laboratório** ou **dar feedback de um jogo já em laboratório** (listando-os).
 2. **Modo A — Entrada em laboratório:**
-   - Localizar o port em `D:\` e `C:\` (**sem** remover de `D:\`).
-   - Consolidar todo o percurso (`PORT_STATE.json`, `CHANGELOG.md`, `ERROR_DATABASE.md` e logs em `D:\`), criar `C:\Rhuan\ports\laboratorio\` se não existir, mover a pasta do port para `C:\Rhuan\ports\laboratorio\<id_port>\`, sincronizar o snapshot (preservando `BACKUP/` e `_backup_original/`) e gravar `LABORATORIO_PERCURSO.md`.
-   - Atualizar `PORT_STATE.json` (`EM_LABORATORIO`), `CHANGELOG.md` e `../LAB_PORTS.json`.
+   - Localizar o port em `../TESTING_PORTS.json` / `C:\` (e em `D:\`/`E:\` **apenas se o cartão estiver montado**, sem exigir o cartão e **sem** remover nada do cartão).
+   - Consolidar todo o percurso (`PORT_STATE.json`, `CHANGELOG.md`, `ERROR_DATABASE.md`, e logs do cartão apenas se conectado), criar `C:\Rhuan\ports\laboratorio\` se não existir, mover a pasta do port para `C:\Rhuan\ports\laboratorio\<id_port>\`, sincronizar o snapshot do cartão se conectado (preservando `BACKUP/` e `_backup_original/`) e gravar `LABORATORIO_PERCURSO.md`.
+   - Atualizar `PORT_STATE.json` (`EM_LABORATORIO`), `CHANGELOG.md`, adicionar em `../LAB_PORTS.json` e remover de `../TESTING_PORTS.json`.
 3. **Modo B — Feedback de teste (aprovação ou correção):**
    - Selecionar o jogo em `../LAB_PORTS.json` e perguntar via `ask_question` se foi **Aprovado** ou se **Precisa de correções**.
    - **Se Aprovado:** registrar `APROVADO_NO_LABORATORIO` em `LABORATORIO_PERCURSO.md`, `PORT_STATE.json`, `CHANGELOG.md` e `../LAB_PORTS.json` (aguardando você chamar `/trimui-finalizar` quando quiser).

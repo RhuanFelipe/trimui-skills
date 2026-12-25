@@ -1,17 +1,6 @@
 {
   "lab_ports": [
     {
-      "port_id": "20xx",
-      "project_name": "20XX",
-      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\20XX",
-      "sd_wrapper": "E:\\Roms\\PORTS\\20XX.sh",
-      "sd_data_dir": "E:\\Data\\ports\\20xx",
-      "sd_cover": "E:\\Imgs\\PORTS\\20XX.png",
-      "status_lab": "EM_LABORATORIO",
-      "entered_at": "2026-12-16T10:22:00-03:00",
-      "last_updated": "2026-12-16T10:22:00-03:00"
-    },
-    {
       "port_id": "freedomplanet",
       "project_name": "Freedom Planet",
       "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Freedom Planet",
@@ -23,37 +12,15 @@
       "last_updated": "2026-12-19T14:30:00-03:00"
     },
     {
-      "port_id": "omegastrike",
-      "project_name": "Omega Strike",
-      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Omega Strike",
-      "sd_wrapper": "E:\\Roms\\PORTS\\Omega Strike.sh",
-      "sd_data_dir": "E:\\Data\\ports\\omegastrike",
-      "sd_cover": "E:\\Imgs\\PORTS\\Omega Strike.png",
+      "port_id": "maxpayne2",
+      "project_name": "Max Payne 2",
+      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\maxpayne2",
+      "sd_wrapper": "E:\\Roms\\PORTS\\Max Payne 2.sh",
+      "sd_data_dir": "E:\\Data\\ports\\maxpayne2",
+      "sd_cover": "E:\\Imgs\\PORTS\\Max Payne 2.png",
       "status_lab": "EM_LABORATORIO",
-      "entered_at": "2026-12-21T12:32:00-03:00",
-      "last_updated": "2026-12-21T12:32:00-03:00"
-    },
-    {
-      "port_id": "bleed",
-      "project_name": "Bleed",
-      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Bleed",
-      "sd_wrapper": "E:\\Roms\\PORTS\\Bleed.sh",
-      "sd_data_dir": "E:\\Data\\ports\\bleed",
-      "sd_cover": "E:\\Imgs\\PORTS\\Bleed.png",
-      "status_lab": "EM_LABORATORIO",
-      "entered_at": "2026-12-21T12:36:00-03:00",
-      "last_updated": "2026-12-21T12:36:00-03:00"
-    },
-    {
-      "port_id": "bleed2",
-      "project_name": "Bleed 2",
-      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Bleed 2",
-      "sd_wrapper": "E:\\Roms\\PORTS\\Bleed 2.sh",
-      "sd_data_dir": "E:\\Data\\ports\\bleed2",
-      "sd_cover": "E:\\Imgs\\PORTS\\Bleed 2.png",
-      "status_lab": "EM_LABORATORIO",
-      "entered_at": "2026-12-21T12:36:00-03:00",
-      "last_updated": "2026-12-21T12:36:00-03:00"
+      "entered_at": "2026-12-24T15:32:00-03:00",
+      "last_updated": "2026-12-24T15:32:00-03:00"
     }
   ]
 }

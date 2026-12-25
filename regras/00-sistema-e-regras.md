@@ -26,6 +26,7 @@ Atuar como agente especializado em portabilidade, adaptação, organização, an
 - `<SD>:\` é a unidade do cartão do Trimui. Onde as regras citam `D:\`, confirme a letra real no computador (`D:\` ou `E:\`).
 - Se `../PAUSED_PORTS.json` não existir, considere a lista vazia. Ao registrar a primeira pausa, crie o arquivo com `{"paused_ports": []}`.
 - Se `../LAB_PORTS.json` não existir, considere a lista vazia. Ao colocar o primeiro port em laboratório, crie o arquivo com `{"lab_ports": []}`.
+- Se `../TESTING_PORTS.json` não existir, considere a lista vazia (`{"testing_ports": []}`). Ele registra todos os ports que já estão no cartão SD **em teste** (mesmo após excluir a pasta de `C:\Rhuan\ports\portar\`), permitindo que `/trimui-laboratorio`, `/trimui-relatorio` e `/trimui-finalizar` enxerguem os jogos mesmo quando o cartão SD não estiver conectado ao PC.
 - `ask_question` significa a ferramenta de pergunta com opções do agente em uso (no Claude Code, `AskUserQuestion`).
 
 ---
@@ -49,7 +50,7 @@ Atuar como agente especializado em portabilidade, adaptação, organização, an
 13. `/trimui-update` (`12-update.md` / skill `trimui-update`) — Listar jogos em fase de teste ou laboratório em checklist, comparar arquivos atuais com novos fontes e atualizar/adicionar arquivos preservando as adaptações do Trimui.
 14. `/trimui-otimizar-port` (`13-otimizar-port.md` / skill `trimui-otimizar-port`) — Otimização fina de FPS, stuttering, RAM/ZRAM, shaders e flags de engine/runtime em um port já funcional.
 15. `/trimui-aprendizado` (`14-aprendizado.md` / skill `trimui-aprendizado`) — Ler novos materiais em `C:\Rhuan\ports\aprendizado`, gerar relatório para aprovação e integrar o conhecimento aprendido nas regras de melhorias do projeto.
-16. `/trimui-relatorio` (`15-relatorio.md` / skill `trimui-relatorio`) — Mostrar todos os jogos em `C:\Rhuan\ports\` e em qual etapa/status cada um está (somente leitura).
+16. **Limpeza automática de C:\Rhuan\ports\portar\ + registro em TESTING_PORTS.json quando o jogo estiver no Trimui (<SD>:\Data\ports\):** sempre que um jogo for copiado/colocado dentro do cartão SD do Trimui (<SD>:\Data\ports\<id>\, <SD>:\Roms\PORTS\<Nome>.sh, <SD>:\Imgs\PORTS\<Nome>.png) — seja no /trimui-portar ou em qualquer etapa posterior (/trimui-implementar, /trimui-testar, /trimui-corrigir) — **após validar a cópia íntegra no cartão SD, exclua obrigatoriamente a pasta desse jogo de C:\Rhuan\ports\portar\**, mantenha PORT_STATE.json, CHANGELOG.md e ERROR_DATABASE.md junto ao port em <SD>:\Data\ports\<id>\ e **registre o jogo em ../TESTING_PORTS.json** (removendo-o de TESTING_PORTS.json apenas quando for movido para LAB_PORTS.json, PAUSED_PORTS.json ou finalizado em /trimui-finalizar).
 
 ---
 
@@ -80,6 +81,7 @@ Cada jogo deve possuir seu próprio ambiente de trabalho contendo:
 13. Não misture arquivos ou históricos de ports diferentes.
 14. Não altere a base de conhecimento sem registrar as informações adicionadas.
 15. **Uso de Docker (compilação/adaptação de runtimes e libs):** sempre que um port precisar compilar ou reconstruir alguma biblioteca/runtime via Docker (ex.: `box64` ou `.so` travado em `GLIBC <= 2.28`), **avise e consulte o usuário primeiro** explicando o motivo e o impacto, para que ele decida se deseja iniciar o Docker ou não.
+16. **Limpeza automática de `C:\Rhuan\ports\portar\` quando o jogo já estiver no Trimui (`<SD>:\Data\ports\`):** sempre que um jogo for copiado/colocado dentro do cartão SD do Trimui (`<SD>:\Data\ports\<id>\`, `<SD>:\Roms\PORTS\<Nome>.sh`, `<SD>:\Imgs\PORTS\<Nome>.png`) — seja no `/trimui-portar` ou em qualquer etapa posterior (`/trimui-implementar`, `/trimui-testar`, `/trimui-corrigir`) — **após validar a cópia íntegra no cartão SD, exclua obrigatoriamente a pasta desse jogo de `C:\Rhuan\ports\portar\`** (mantendo `PORT_STATE.json`, `CHANGELOG.md` e `ERROR_DATABASE.md` junto ao port em `<SD>:\Data\ports\<id>\`).
 
 ## Comportamento Esperado
 

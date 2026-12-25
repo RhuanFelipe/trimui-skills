@@ -20,7 +20,7 @@ Siga integralmente as regras de:
 ## Procedimento
 
 1. Interpretar o erro, sintoma, print ou log informado do Trimui.
-2. Inspecionar os arquivos envolvidos e consultar `TrimuiSmartPro.md` e `ERROR_DATABASE.md`.
+2. Inspecionar os arquivos envolvidos e consultar `TrimuiSmartPro.md` e `ERROR_DATABASE.md`. Em casos de lentidão/desempenho ou quando precisar saber o FPS real, conferir `logs/fps.log` (ou ativar o medidor leve `libtsp_fps_log.so` via `LD_PRELOAD` / `FPS_LOG=1` quando aplicável).
 3. Aplicar somente as correções necessárias e justificadas tecnicamente.
 4. Registrar as alterações em `CHANGELOG.md` e `PORT_STATE.json`.
 5. Explicar exatamente o que foi alterado, o motivo técnico e solicitar novo teste no aparelho.

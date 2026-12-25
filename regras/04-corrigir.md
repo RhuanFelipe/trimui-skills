@@ -21,6 +21,7 @@
 - Preservar a integridade dos arquivos não relacionados ao erro.
 - Não aplicar várias alterações sem necessidade.
 - Explicar o motivo de cada modificação e o que foi alterado exatamente.
+- **Acompanhamento de FPS (`logs/fps.log`):** sempre que investigar problemas de desempenho, travamentos ou validar em quantos FPS o jogo está rodando no Trimui, verificar se já existe medição em `logs/fps.log` (ou log da engine). Quando não houver, disponibilizar/ativar o medidor leve via `LD_PRELOAD` (`libtsp_fps_log.so`, compilado para `aarch64` com `GLIBC <= 2.28` interceptando `eglSwapBuffers` e gravando FPS por segundo + resumo min/méd/máx em `logs/fps.log` com toggle `FPS_LOG=1`, removível após o diagnóstico) para acompanhar os números reais no aparelho.
 
 ## GameMaker (`data.win`)
 
