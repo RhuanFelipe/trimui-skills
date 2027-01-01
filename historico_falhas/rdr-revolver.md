@@ -1,5 +1,16 @@
 # Histórico de Falha — Red Dead Revolver (`rdr-revolver`)
 
+## 2026-12-25 — Nova tentativa (`/trimui-portar` → `/trimui-analisar` → `/trimui-implementar` → `/trimui-testar` → `/trimui-desfazer`)
+- **Testado no aparelho nesta tentativa?** **Não** (reversão executada diretamente antes de aplicar alterações no aparelho; questionário completo omitido conforme regra de exceção do `/trimui-desfazer`).
+- **Resultado da auditoria (`/trimui-analisar`):** **35% — REPROVADO** (`GLIBC_2.38`, `libdrm.so.2`, `libgbm.so.1`, script R36S e bloqueio `DRM/KMS + GBM` -> `display: no connected output`).
+- **Verificação do código-fonte (`/trimui-implementar`):**
+  - Verificado `TGP482/RDR-XBERecomp` e seus forks públicos no GitHub: o repositório upstream é exclusivo para **Windows** (Win32 + DX11/DX12/Vulkan).
+  - O fork Linux/GLES (`RDR` para R36S) foi feito de forma privada por **Fabricio Bastos - TuxBHz** e não está público no GitHub, inviabilizando a recompilação direta via Docker para `GLIBC <= 2.28` + `fbdev`/EGL sem reescrever o backend gráfico/janela do zero.
+- **Validação preventiva (`/trimui-testar`):** `bash --posix -n` passou no script original, mas confirmado o bloqueio de hardware/runtime.
+- **Reversão (`/trimui-desfazer`):** Arquivos preservados em `C:\Rhuan\ports\portar\Red Dead Revolver`, `PORT_STATE.json` atualizado para `DESFEITO` e todo rastro removido de `E:\`.
+
+---
+
 - **Projeto:** `Red Dead Revolver` (`port_id`: `rdr-revolver`)
 - **Data da reversão (`/desfazer`):** `2026-12-18T11:42:00-03:00`
 - **Pasta no PC:** `C:\Rhuan\ports\portar\Red Dead Revolver`

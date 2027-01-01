@@ -1,12 +1,10 @@
 ---
 name: trimui-aprendizado
 description: >-
-  Use this skill when the user invokes /trimui-aprendizado or asks to learn new techniques,
-  libraries, graphics/performance tweaks, or port instructions from C:\Rhuan\ports\aprendizado
-  ("aprendizado", "aprender", "ler pasta de aprendizado"). Reads unzipped files in
-  C:\Rhuan\ports\aprendizado, generates an approval report of what was learned, and only
-  integrates the approved knowledge into TrimuiSmartPro.md and improvement rules after
-  explicit user confirmation.
+  Aprende novas técnicas, bibliotecas, ajustes gráficos/de desempenho e instruções de port a partir
+  dos arquivos descompactados em C:\Rhuan\ports\aprendizado. Gera um relatório para aprovação e só
+  integra o conhecimento em TrimuiSmartPro.md e nas regras após confirmação explícita do usuário.
+  Use com /trimui-aprendizado ou ao pedir "aprendizado", "aprender" ou "ler pasta de aprendizado".
 ---
 
 # Trimui — Aprendizado (`/trimui-aprendizado`)

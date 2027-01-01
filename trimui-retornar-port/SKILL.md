@@ -1,11 +1,10 @@
 ---
 name: trimui-retornar-port
 description: >-
-  Use this skill when the user invokes /trimui-retornar-port or asks to resume a paused Trimui port
-  ("retornar port", "retornar-port", "retomar port pausado", "voltar port para o SD"). Lists all
-  paused ports from PAUSED_PORTS.json, asks the user to pick one via ask_question, copies the
-  saved progress from C:\ back to D:\, updates PORT_STATE.json/CHANGELOG.md, and summarizes the
-  previous failure context so development can continue.
+  Retoma um port pausado: lista os ports de PAUSED_PORTS.json para você escolher, copia o progresso
+  salvo de C:\ de volta para D:\, atualiza PORT_STATE.json e CHANGELOG.md e resume o contexto das
+  falhas anteriores para continuar o desenvolvimento.
+  Use com /trimui-retornar-port ou ao pedir "retornar port", "retomar port pausado" ou "voltar port para o SD".
 ---
 
 # Trimui — Retornar Port (`/trimui-retornar-port`)

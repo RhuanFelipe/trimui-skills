@@ -1,0 +1,22 @@
+# Histórico de Otimização — Rayman Adventures (`raymanadventures`)
+
+- **Jogo:** Rayman Adventures (`raymanadventures`)
+- **Modo:** Modo A (port já em andamento em `D:\`)
+- **Data:** 2026-12-25 21:26
+- **Status:** `ERRO / REVERTIDO` (desfeito via `/trimui-desfazer` em 2026-12-25 22:25)
+- **FPS alvo escolhido:** `30 FPS`
+- **Estimativas pré-aplicação:**
+  - `60 FPS`: `15%`
+  - `30 FPS`: `85%` (recomendado)
+- **Baseline observado (`tsp-launch.log`):**
+  - Menus: `45.7 – 54.1 FPS` (`pior quadro 149 – 515 ms`)
+  - Gameplay real: `21.4 – 25.1 FPS` (`pior quadro 55 – 154 ms`)
+  - RAM: `243 MB` usados / `534 MB` livres (`ZRAM: 0`)
+- **Otimizações aplicadas:**
+  - `portverse/config.txt`: `TEXTURAS=16bits`, `RESOLUCAO=75`, `LIMITE_FPS=30`, `VSYNC=nao`, `TRAVAR_30=sim` (ajustado após confirmar gargalo de CPU, recuperando nitidez sem queda de FPS)
+  - `portverse/fonte/main.c`: conectado `PV_RESOLUCAO` a `setTargetScreenResolution` + `setEnableResolutionLimitation(1)` e recompilado `raymanadv` (`aarch64`, `GLIBC_2.17`) via Docker
+  - `Rayman Adventures.sh`: `MALLOC_TRIM_THRESHOLD_=65536`, `MALLOC_MMAP_THRESHOLD_=65536`, fallback ZRAM `zstd/lz4/lzo`
+- **Resultado no aparelho:**
+  - Teste 1 (`21:29:54`, `TEXTURAS=meia`, `LIMITE_FPS=30`, `VSYNC=nao`): menus `30.2 FPS` (`pior quadro 18 ms`), gameplay `20.8 – 24.5 FPS`, envio de texturas caiu de `128 MB` para `30 MB`, RAM livre `~600 MB`.
+  - Teste 2 (`21:46:38`, `+ RESOLUCAO=65`, confirmado `scale: 0.65` e `enableResolutionLimitation: true` em `deviceconfig.benchmark`): menus `30.2 FPS`, gameplay `21.2 – 24.7 FPS` (`pior quadro 53 – 155 ms`).
+  - **Conclusão técnica:** Reduzir texturas em 4× e resolução interna em ~58% não alterou o FPS do gameplay (`~21–25 FPS`), confirmando gargalo de **CPU (`libuaf.so` no Allwinner A133P)** e não de GPU/RAM.

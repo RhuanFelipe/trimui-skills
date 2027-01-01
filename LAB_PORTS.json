@@ -1,26 +1,5 @@
 {
-  "lab_ports": [
-    {
-      "port_id": "freedomplanet",
-      "project_name": "Freedom Planet",
-      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\Freedom Planet",
-      "sd_wrapper": "E:\\Roms\\PORTS\\Freedom Planet.sh",
-      "sd_data_dir": "E:\\Data\\ports\\freedomplanet",
-      "sd_cover": "E:\\Imgs\\PORTS\\Freedom Planet.png",
-      "status_lab": "EM_LABORATORIO",
-      "entered_at": "2026-12-19T14:30:00-03:00",
-      "last_updated": "2026-12-19T14:30:00-03:00"
-    },
-    {
-      "port_id": "maxpayne2",
-      "project_name": "Max Payne 2",
-      "pc_dir": "C:\\Rhuan\\ports\\laboratorio\\maxpayne2",
-      "sd_wrapper": "E:\\Roms\\PORTS\\Max Payne 2.sh",
-      "sd_data_dir": "E:\\Data\\ports\\maxpayne2",
-      "sd_cover": "E:\\Imgs\\PORTS\\Max Payne 2.png",
-      "status_lab": "EM_LABORATORIO",
-      "entered_at": "2026-12-24T15:32:00-03:00",
-      "last_updated": "2026-12-24T15:32:00-03:00"
-    }
-  ]
+    "lab_ports":  [
+
+                  ]
 }

@@ -1,11 +1,10 @@
 ---
 name: trimui-otimizar-port
 description: >-
-  Use this skill when the user invokes /trimui-otimizar-port or asks to optimize FPS, frame pacing,
-  RAM/ZRAM usage, loading times, shaders, or engine/runtime flags on an existing Trimui port
-  ("otimizar port", "otimizar-port", "melhorar fps", "tirar engasgo", "reduzir lag"). Performs
-  targeted performance tuning on D:\ or E:\ without redoing /trimui-implementar, backs up modified files,
-  logs Before/After changes in CHANGELOG.md and PORT_STATE.json, and asks for handheld re-testing.
+  Ajusta o desempenho de um port Trimui já existente (FPS, frame pacing, RAM/ZRAM, tempo de
+  carregamento, shaders e flags de engine/runtime) em D:\ ou E:\ sem refazer /trimui-implementar.
+  Faz backup, registra o antes/depois em CHANGELOG.md e PORT_STATE.json e pede novo teste.
+  Use com /trimui-otimizar-port ou ao pedir "otimizar port", "melhorar fps", "tirar engasgo" ou "reduzir lag".
 ---
 
 # Trimui — Otimizar Port (`/trimui-otimizar-port`)

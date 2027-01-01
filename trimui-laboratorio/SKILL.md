@@ -1,12 +1,10 @@
 ---
 name: trimui-laboratorio
 description: >-
-  Use this skill when the user invokes /trimui-laboratorio or /trimui-laboratorio, or says they are taking a
-  Trimui port to test personally on the handheld over time before finalizing ("laboratório",
-  "vou testar no portátil", "deixar em teste"). Preserves the game on D:\, saves a backup snapshot
-  and full journey (all stages, fixes, files, libs, and flags) to C:\, updates PORT_STATE.json
-  and CHANGELOG.md, and registers the port in LAB_PORTS.json so multiple games can stay in lab
-  testing simultaneously until /trimui-finalizar.
+  Envia um port para a fase de laboratório (testes pessoais no portátil antes de finalizar): mantém
+  o jogo em D:\, salva backup e histórico completo em C:\, atualiza PORT_STATE.json e CHANGELOG.md
+  e registra em LAB_PORTS.json para testar vários jogos ao mesmo tempo até /trimui-finalizar.
+  Use com /trimui-laboratorio ou ao dizer "laboratório", "vou testar no portátil" ou "deixar em teste".
 ---
 
 # Trimui — Laboratório (`/trimui-laboratorio`)

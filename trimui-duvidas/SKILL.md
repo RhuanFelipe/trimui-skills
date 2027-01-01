@@ -1,10 +1,10 @@
 ---
 name: trimui-duvidas
 description: >-
-  Use this skill when the user invokes /trimui-duvidas or asks technical questions about Trimui game
-  porting, engines, libraries, scripts, controls, resolution, or optimization ("duvidas",
-  "dúvidas"). Strictly read-only advisory mode: answers using TrimuiSmartPro.md and
-  project files without modifying, creating, or deleting any file.
+  Responde dúvidas técnicas sobre portabilidade Trimui (engines, bibliotecas, scripts, controles,
+  resolução e otimização) em modo estritamente somente leitura, usando TrimuiSmartPro.md e os
+  arquivos do projeto sem criar, alterar ou apagar nada.
+  Use com /trimui-duvidas ou ao perguntar sobre "duvidas" / "dúvidas".
 ---
 
 # Trimui — Dúvidas (`/trimui-duvidas`)

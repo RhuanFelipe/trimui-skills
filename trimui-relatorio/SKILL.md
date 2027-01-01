@@ -1,10 +1,10 @@
 ---
 name: trimui-relatorio
 description: >-
-  Use this skill when the user invokes /trimui-relatorio or /trimui-relatorio, or asks for a status report of
-  all Trimui ports ("relatorio", "relatório", "status dos jogos", "em que etapa está cada jogo").
-  Strictly read-only: scans C:\Rhuan\ports\, PORT_STATE.json, PAUSED_PORTS.json, and
-  LAB_PORTS.json to show every game and its current stage without modifying any file.
+  Exibe um relatório somente leitura do status de todos os ports Trimui (em que etapa está cada
+  jogo), lendo C:\Rhuan\ports\, PORT_STATE.json, PAUSED_PORTS.json e LAB_PORTS.json sem alterar
+  nenhum arquivo.
+  Use com /trimui-relatorio ou ao pedir "relatório" ou "status dos jogos".
 ---
 
 # Trimui — Relatório (`/trimui-relatorio`)

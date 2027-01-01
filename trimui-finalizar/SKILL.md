@@ -1,11 +1,10 @@
 ---
 name: trimui-finalizar
 description: >-
-  Use this skill when the user invokes /trimui-finalizar or confirms that a Trimui port is working
-  and completed on the device ("finalizar", or open confirmation that the port succeeded and
-  no more changes are needed). Verifies final integrity on D:\, exports the final flat package
-  (<game_data>/, <Name>.png, <Name>.sh) without subfolders, writes the technical report, and
-  updates ERROR_DATABASE.md and TrimuiSmartPro.md; skips saving if the port failed.
+  Finaliza um port Trimui já funcionando no aparelho: verifica a integridade final em D:\, exporta
+  o pacote plano (<game_data>/, <Nome>.png, <Nome>.sh) sem subpastas, gera o relatório técnico e
+  atualiza ERROR_DATABASE.md e TrimuiSmartPro.md (não salva se o port tiver falhado).
+  Use com /trimui-finalizar ou quando confirmar que o port está pronto.
 ---
 
 # Trimui — Finalizar (`/trimui-finalizar`)
@@ -21,8 +20,8 @@ Siga integralmente as regras de:
 
 1. **Listar jogos elegíveis por etapa (com prioridade para Laboratório):** ao iniciar `/trimui-finalizar`, coletar e exibir no chat a lista **separada por bloco/etapa**, sempre colocando **Laboratório** no topo (prioridade) e depois os demais:
    - **1. Laboratório (Prioridade):** jogos em `../LAB_PORTS.json` (`EM_LABORATORIO` / `APROVADO`).
-   - **2. Update / Otimizar:** jogos em `C:\Rhuan\ports\update-port\`, `../historico_otimizacoes/*.md` ou com etapa `update` / `otimizar-port` no `PORT_STATE.json`.
-   - **3. Ports (em andamento):** jogos em `<SD>:\Data\ports\` (`D:\` ou `E:\`) e pastas em `C:\Rhuan\ports\port\`.
+   - **2. Update / Otimizar:** jogos em `C:\Rhuan\ports\update-port\`, `../historico_otimizacoes/*.md` (somente os que ainda **não** estejam `FINALIZADO` / `APROVADO / ACERTO`) ou com etapa `update` / `otimizar-port` no `PORT_STATE.json`.
+   - **3. Ports (em andamento):** jogos em `<SD>:\Data\ports\` (`D:\` ou `E:\`) que ainda **não** estejam com `status: FINALIZADO` no `PORT_STATE.json`, e pastas em `C:\Rhuan\ports\port\`.
    - **4. Pausar Port / Retornar Port:** jogos listados em `../PAUSED_PORTS.json`.
    - Em seguida, usar `ask_question` (com os jogos de **Laboratório** primeiro, seguidos dos demais) para o usuário escolher **qual jogo foi finalizado** (se o usuário já informou o nome do jogo junto com `/trimui-finalizar`, localizar diretamente na etapa correspondente).
 2. **Ler e validar a versão final direto do cartão SD (`D:\` ou `E:\`):** localizar o jogo escolhido diretamente no Trimui (`<SD>:\Data\ports\<id>\`, `<SD>:\Imgs\PORTS\<Nome>.png`, `<SD>:\Roms\PORTS\<Nome>.sh`) — a versão que está no cartão SD é a versão final oficial — e consolidar todo o percurso registrado (`PORT_STATE.json`, `CHANGELOG.md`, `ERROR_DATABASE.md`, `LABORATORIO_PERCURSO.md`, `../LAB_PORTS.json` e `../PAUSED_PORTS.json`).

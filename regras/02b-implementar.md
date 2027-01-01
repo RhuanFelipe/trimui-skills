@@ -22,7 +22,9 @@ Aplicar **todas as melhorias técnicas cabíveis** para o jogo rodar no Trimui S
    - **Tela de carregamento obrigatória em todos os ports (`sdl2imgshow`):** incluir sempre no wrapper `Roms/PORTS/<Nome>.sh`, antes do `unset` de ambiente, o bloco padrão com `$SDROOT/System/bin/sdl2imgshow -i "$SPLASH_BG" -f "$SPLASH_FONT" -s 36 -c "0,0,0" -t "Carregando <Nome>..."` (`SPLASH_BG="$SDROOT/System/resources/background.png"`, `SPLASH_FONT="$SDROOT/System/resources/DejaVuSans.ttf"`), `sleep 2` e `kill`/`wait`.
 
 3. **Controles, Áudio e Acabamento:**
-   - Garantir `SDL_GAMECONTROLLERCONFIG_FILE` apontando para `Apps/PortMaster/PortMaster/gamecontrollerdb.txt` (ou local) e mapeamento padrão no `NEXTOSCONTROLLERS.gptk` (sem botões duplicados).
+   - **Detectar origem (Android vs PC) e adaptar controles para o Trimui Smart Pro:** verificar sempre se o port é **adaptado de Android** (ex.: `.so` NDK / `.obb` / shim touch-screen) ou **PC/console**:
+     - Se for **Android:** adaptar os controles touch/gestos para os botões físicos do Trimui Smart Pro (mapear D-Pad / Analógico Esquerdo para gestos de deslize `Swipe` quando o jogo exigir toque/arrasto, manter Analógico Direito + `R2`/`R3` para cursor e toque/arrasto em menus, e `A/B/X/Y/L1/R1/START/SELECT`, com `SELECT + START` para sair).
+     - Se for **PC/console:** garantir `SDL_GAMECONTROLLERCONFIG_FILE` apontando para `Apps/PortMaster/PortMaster/gamecontrollerdb.txt` (ou local) e mapeamento padrão no `NEXTOSCONTROLLERS.gptk` (sem botões duplicados).
    - Conferir scripts em `LF` sem BOM, compatíveis com POSIX `sh` (BusyBox), e capa `848x1229` em `Imgs/PORTS/` com a legenda padrão.
    - **Cache/Lista de Ports (`<SD>:\Roms\PORTS\PORTS_cache7.db`):** sempre que `<SD>:\` (`D:\` ou `E:\`) estiver montado e `PORTS_cache7.db` existir, consultar **quantos jogos existem** na tabela `PORTS_roms`, inserir/atualizar a entrada do port implementado (`/mnt/SDCARD/Emus/PORTS/../../Roms/PORTS/<Nome>.sh` e `/mnt/SDCARD/Emus/PORTS/../../Imgs/PORTS/<Nome>.png`) caso ainda não conste, validar `PRAGMA integrity_check = ok` e informar a nova contagem total de jogos no cache.
 

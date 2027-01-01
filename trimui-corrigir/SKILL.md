@@ -1,10 +1,10 @@
 ---
 name: trimui-corrigir
 description: >-
-  Use this skill when the user invokes /trimui-corrigir or reports a bug, crash, black screen, log,
-  audio/input issue, or slowdown on a Trimui port ("corrigir", "consertar", "não abre", "travou").
-  Applies targeted fixes based on TrimuiSmartPro.md, logs changes in CHANGELOG.md/PORT_STATE.json,
-  and asks for hardware re-testing.
+  Aplica correções direcionadas em um port Trimui com bugs, crash, tela preta, problemas de
+  áudio/controles ou lentidão, com base em TrimuiSmartPro.md. Registra as alterações em
+  CHANGELOG.md e PORT_STATE.json e pede novo teste no aparelho.
+  Use com /trimui-corrigir ou ao dizer "corrigir", "consertar", "não abre" ou "travou".
 ---
 
 # Trimui — Corrigir (`/trimui-corrigir`)

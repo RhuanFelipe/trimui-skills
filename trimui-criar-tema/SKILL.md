@@ -1,12 +1,10 @@
 ---
 name: trimui-criar-tema
 description: >-
-  Use this skill when the user invokes /trimui-criar-tema or asks to create a complete
-  custom theme pack for Trimui Smart Pro / CrossMix (including triggers like
-  "/trimui criar /tema", "criar tema", "novo tema trimui"). Builds the UI theme,
-  per-console Backgrounds, clean text-free circular Icons, optional BootLogo,
-  open-source matching typography, royalty-free bgm.mp3 soundtrack, and packages
-  everything cleanly into the Temas Trimui app and GitHub repo template.
+  Cria um pacote completo de tema personalizado para Trimui Smart Pro / CrossMix: interface,
+  fundos por console, ícones circulares limpos sem texto, BootLogo opcional, tipografia open-source
+  e trilha bgm.mp3 livre de direitos, empacotando no app Temas Trimui e no modelo de repositório.
+  Use com /trimui-criar-tema ou ao pedir "criar tema" / "novo tema trimui".
 ---
 
 # Trimui — Criar Tema (`/trimui-criar-tema`)
@@ -57,8 +55,11 @@ Criar um **pacote completo de tema** — para **qualquer franquia, jogo, anime, 
 - **`BootLogo`:** gerar o `.bmp` `1280×720` 24-bit (`2.764.854` bytes) em `Apps/BootLogo/Images/<Tema>.bmp` + thumbnail `300×50` em `Thumbnails/`, sem sobrescrever o boot ativo automaticamente.
 
 ### 4. Ícones de console (`Icons/<Tema>/Emus/*.png`)
-- Tamanho padrão: **`300×300` RGBA** com fundo transparente fora do medalhão circular.
-- **OBRIGATÓRIO desenhar o nome do emulador/console no topo interno do ícone:** em alguns aparelhos/layouts os ícones não têm rótulo externo, enquanto em outros o `MainUI` desenha o nome nativo na base (`y ≈ 215`). Desenhar o nome em faixa/placa escura na **parte superior interna do medalhão** (`y = 38..76`) garante visibilidade nos dois cenários sem nunca sobrepor o texto nativo.
+- Tamanho padrão: **`300×300` RGBA** com fundo transparente fora do formato do ícone.
+- **Borda branca padrão ao redor da forma geométrica:** adotar **sempre uma borda branca limpa (~4–5px)** contornando a forma geométrica do ícone (circular, cogumelo, rupia/hexágono, etc.) — **sem** bordas coloridas extras (amarela, vermelha, verde, etc.), salvo quando o usuário pedir explicitamente um elemento específico (como o anel dourado do Sonic).
+- **OBRIGATÓRIO desenhar o nome do emulador/console no topo interno do ícone apenas com texto branco e contorno preto (SEM retângulo preto por padrão):**
+  - **Padrão principal (1ª opção — obrigatório sempre):** **NÃO** desenhar retângulo/faixa preta atrás do texto. Estampar diretamente o nome do emulador/console na **parte superior interna do ícone** (`y ≈ 57`) com **texto branco (`#FFFFFFFF`) e borda/contorno preto espesso (`stroke_width=3, stroke_fill=(0,0,0,255)`)** — e reforçar `"shadow_color1": "#FF000000"` no `config.json` para destacar também os rótulos nativos que o `MainUI` desenha abaixo do ícone (ex.: `PSP`, `17 jogos`). *(Observação: no binário fechado `MainUI`, o texto inferior é renderizado pelo firmware usando apenas `shadow_color1`, não pela imagem do ícone.)*
+  - **Opção secundária (2ª opção — usar SOMENTE quando o usuário pedir explicitamente):** faixa/retângulo escuro translúcido na parte superior interna (`y = 38..76`) atrás do texto branco com contorno preto.
 - **Cobrir todos os sistemas incluindo `XBOX`:** garantir que `XBOX.png` e todos os sistemas em `Emus/` tenham tanto fundo (`backgrounds`) quanto ícone (`icons`) mapeados no `asset_map.json`.
 - **PROIBIDO artes base repetidas lado a lado ou entre sistemas visíveis:**
   - Sempre identificar os sistemas **visíveis com ROMs** (`Roms/<SYS>` não vazio) e garantir que **nenhum sistema visível** (ex.: `FC`, `SFC`, `NDS`, `GBA`, `N64`, `PS`, `PSP`, `DC`, `SCUMMVM`, etc.) compartilhe o mesmo desenho/item/personagem de ícone ou fundo (`100%` únicos entre todos os sistemas visíveis).
@@ -70,7 +71,7 @@ Criar um **pacote completo de tema** — para **qualquer franquia, jogo, anime, 
   - **Protagonistas → Secundários, Antagonistas e Vilões:** além dos protagonistas/personagens principais, buscar obrigatoriamente **personagens secundários, antagonistas, vilões, chefes e itens/armas icônicos da mesma franquia** para garantir quantidade suficiente de artes únicas (mínimo igual ou superior ao total de sistemas visíveis com ROMs, ex.: `28+`–`36+` artes distintas) sem jamais repetir desenho nos ícones dos portáteis, mantendo sincronia 1-para-1 entre cada ícone e seu fundo em `Backgrounds/`.
 
 ### 5. Tipografia personalizada (`font` / `fontascii`)
-- Sempre usar uma fonte **`.ttf` livre / open-source** que combine com a identidade do tema pedido (ex.: serifada clássica para temas medievais/épicos, geométrica/futurista para sci-fi/cyberpunk, pixel/display para retrô, manuscrita/estilizada para animes) — nunca distribuir fontes proprietárias sem licença do usuário.
+- Sempre buscar e aplicar a **fonte `.ttf` livre / open-source mais próxima possível da tipografia original da franquia** (ex.: serifada medieval/fantasia estilo Zelda = `Cormorant Garamond Bold` / `Almendra Bold`; serifada monumental = `Cinzel`; display condensada = `Oswald Bold`; pixel/arcade retrô = `Concert One` / `Press Start 2P`) — nunca distribuir fontes proprietárias sem licença do usuário.
 - Testar acentuação em português (`ç`, `ã`, `é`, `ó`, `ú`, `õ`) com `PIL.ImageFont.truetype`.
 - Ajustar `fontsize` levemente se a fonte escolhida for mais larga que `Acre.ttf` para não cortar rótulos na barra superior.
 - Declarar `"font"` e `"fontascii"` com o mesmo arquivo `.ttf` na raiz do tema.
@@ -87,17 +88,19 @@ Criar um **pacote completo de tema** — para **qualquer franquia, jogo, anime, 
 ### 7. Integração com o app `Temas Trimui` (sincronização e integridade)
 - **Sempre reempacotar o `.zip` completo** (`Themes/` + `Backgrounds/` + `Icons/`) e atualizar `catalog_local.json` + `github_repo_template/catalog.json` sempre que editar qualquer arquivo do tema — nunca alterar só a pasta viva `Themes/<Tema>/`, senão ao clicar em **Atualizar / Baixar novamente** o app sobrescreve tudo com a versão antiga.
 - **`local_zip`, `local_preview` e cache em `catalog_local.json`:** todo tema empacotado em `bundled_themes/` **deve obrigatoriamente** ter `"local_zip": "bundled_themes/<id>.zip"` e `"local_preview": "bundled_previews/<id>.png"` no `catalog_local.json` (senão o app falha offline com `Name or service not known` ao tentar baixar do GitHub), além de remover qualquer `catalog_cache.json` antigo do cartão SD após atualizar o catálogo.
-- **Lojinha (`Temas Trimui`):** os cards do catálogo exibem apenas o botão único **`Detalhes`**, concentrando todas as informações e ações (`[A] Ativar/Desativar`, `[X] Reinstalar`, `[Y] Remover`) na tela de Detalhes.
+- **Ordem do catálogo (mais recente primeiro):** ao criar ou atualizar um tema, **sempre colocá-lo em 1º lugar (índice `0`)** em `catalog_local.json` e `catalog.json` para que apareça imediatamente destacado como **`★ RECENTE`** na tela inicial do app **Zordon Temas**.
+- **GitHub Releases para contagem de downloads:** publicar os `.zip` em **GitHub Releases** (quando o usuário solicitar o envio ao Git) para que a API do GitHub (`download_count`) contabilize automaticamente quantos downloads cada tema teve na comunidade.
+- **Lojinha (`Zordon Temas`):** os cards do catálogo exibem apenas o botão único **`Detalhes`** (com o total de downloads no card e na tela de Detalhes), concentrando todas as informações e ações (`[A] Ativar/Desativar`, `[X] Reinstalar`, `[Y] Remover`) na tela de Detalhes.
 - Ao baixar/instalar/ativar, o app deve:
   - Aplicar automaticamente **`MainUI`** (`/usr/trimui/bin/systemval "theme" "/mnt/SDCARD/Themes/<Tema>/"`), **`best-bg.png`** em `Best/`, **`Backgrounds/`** e **`Icons/`** em `Emus/*/config.json` + `System/etc/crossmix.json` + registrar script em `Apps/SystemTools/Menu/ADVANCED SETTINGS##BACKGROUNDS (value)/`.
   - Oferecer **`[A] Ativar tema`** (troca instantânea em 1 clique entre temas já baixados), **`[A] Desativar tema`** (restaura `CrossMix - OS` / `Default` e `bg.png.bak` sem desinstalar) e **`[Y] Remover`** (salva e restaura `previous_backgrounds` e `previous_icons` do `.temas_trimui_meta.json`).
   - Só exibir o selo **`ATIVO`** quando **tanto o `MainUI` (`/mnt/UDISK/system.json`) quanto o `crossmix.json`** apontarem para o mesmo tema.
 - **Verificação obrigatória de cópia:** após copiar o `.zip` para o cartão SD, calcular e comparar o **`SHA-256`** do arquivo no cartão com o campo `sha256` em `catalog_local.json` (`MATCH: True`). Se o cartão desconectar durante a cópia, o app acusará arquivo corrompido.
-- **Empacotamento compacto obrigatório (`asset_map.json`):** nunca duplicar 110+ cópias de PNGs dentro do `.zip` (isso infla o pacote para `130+ MB`). Em vez disso:
-  - Guardar apenas as artes base únicas em `base_backgrounds/` (~10–11 PNGs `1280×720`) e `base_icons/` (~14 medalhões `300×300`).
-  - Incluir um `asset_map.json` mapeando cada arquivo final (`Backgrounds/<Tema>/<SYS>.png` e `Icons/<Tema>/Emus/<SYS>.png`) para sua arte base.
-  - O app `Temas Trimui` expande automaticamente via `shutil.copy2` (zero perda visual, zero dependência de Pillow no Trimui), reduzindo o `.zip` de `~132 MB` para **`~20 MB`**.
-- **GitHub:** com o empacotamento compacto (`~20 MB`), o `.zip` cabe com folga tanto em **GitHub Releases** (recomendado) quanto no limite de arquivo do repositório.
+- **Empacotamento compacto SEM perda de qualidade (`asset_map.json` + compressão lossless máxima):** todo tema deve usar o menor tamanho possível **preservando 100% da qualidade visual original**:
+  - Guardar apenas as artes base únicas em `base_backgrounds/` e `base_icons/`, nunca duplicando 110+ cópias dentro do `.zip`, e mapear tudo via `asset_map.json` (o app `Temas Trimui` expande automaticamente via `shutil.copy2`).
+  - **PROIBIDO quantizar para 256 cores / aplicar dithering** nos fundos ou ícones — manter sempre **PNG 24-bit/32-bit lossless** (`optimize=True`). Se não der para reduzir mais sem perder qualidade, manter o tamanho original.
+  - Compactar o `.zip` final com **`ZIP_DEFLATED, compresslevel=9`**, validando sempre `testzip() is None` e o **`SHA-256`** final.
+- **GitHub:** com `asset_map.json` e `compresslevel=9` lossless, publicar os `.zip` em **GitHub Releases** (um arquivo por vez com retry).
 - **Regra de publicação no Git (obrigatória):** **NUNCA** executar `git commit` / `git push` ou subir atualizações para o GitHub automaticamente ao criar ou atualizar um tema. Atualizar apenas os arquivos locais / cartão SD (`bundled_themes/`, `catalog_local.json`, `github_repo_template/`) e **só subir para o Git quando o usuário pedir explicitamente**.
 - **Segurança no `PySDL2`:** limpar `text_cache` e `preview_cache` antes de encerrar e usar `os._exit(0)` após `evdev.close()` para evitar `Segmentation fault` no GC ao fechar o app no Trimui.
 
@@ -106,12 +109,12 @@ Criar um **pacote completo de tema** — para **qualquer franquia, jogo, anime, 
 ## Procedimento
 
 1. **Identificar o tema pedido** (qualquer jogo, anime, filme, série ou estilo visual — ex.: `/trimui-criar-tema God of War`, `/trimui-criar-tema Cyberpunk Neon`, `/trimui-criar-tema Studio Ghibli`) e confirmar a unidade do cartão SD (`D:\` ou `E:\`).
-2. **Definir a identidade visual própria e apresentar 5 opções de música:** paleta de cores, fonte `.ttf` livre compatível, pool amplo de **artes oficiais** (protagonistas + personagens secundários + antagonistas/vilões + itens/armas icônicos da franquia, sem recortar pedaços de outras imagens e evitando IA), e **apresentar 5 opções de trilha sonora** (oficiais do tema ou adaptadas por fãs) para o usuário escolher antes de aplicar `sound/bgm.mp3`. Não reutilizar assets, cores, fontes ou músicas de temas anteriores.
+2. **Definir a identidade visual própria, perguntar o formato dos ícones e apresentar 5 opções de música:** paleta de cores, fonte `.ttf` livre compatível, pool amplo de **artes oficiais** (protagonistas + personagens secundários + antagonistas/vilões + itens/armas icônicos da franquia, sem recortar pedaços de outras imagens e evitando IA), **perguntar via `ask_question` em qual formato o usuário deseja gerar os ícones** (ex.: `Medalhão circular (Recommended)`, `Triangular`, `Hexagonal`, `Quadrado arredondado` — permitindo também resposta livre no campo *Outro*) e **apresentar 5 opções de trilha sonora** (oficiais do tema ou adaptadas por fãs) para o usuário escolher antes de aplicar `sound/bgm.mp3`. Não reutilizar assets, cores, fontes ou músicas de temas anteriores.
 3. **Obter os assets oficiais** (sempre priorizando renders/artes oficiais verificados com resolução mínima adequada e **sem geração por IA**):
    - Artes `16:9` com composição à direita e espaço escuro à esquerda para legibilidade da lista.
    - `skin/bg.png` panorâmico em mosaico para as abas compartilhadas do `MainUI`.
    - Todos os `Backgrounds/<Tema>/<SYS>.png` (`1280×720` RGB PNG).
-   - Todos os `Icons/<Tema>/Emus/<SYS>.png` (`300×300` RGBA em medalhão **sem texto**).
+   - Todos os `Icons/<Tema>/Emus/<SYS>.png` (`300×300` RGBA no formato escolhido pelo usuário).
    - `preview.png` (`512×288`) e `previews/<id>.jpg`.
    - `skin/ic-game.png` transparente e `skin/main-nav-sel-*.png` transparentes.
    - `Best/<Colecao>/bg.png` (com backup `bg.png.bak`) e `BootLogo` `.bmp` opcional.

@@ -1,10 +1,10 @@
 ---
 name: trimui-testar
 description: >-
-  Use this skill when the user invokes /trimui-testar or asks for preventive validation of a Trimui port
-  ("testar", "verificar compatibilidade", "análise preventiva"). Cross-checks the port against
-  TrimuiSmartPro.md and ERROR_DATABASE.md, validates POSIX scripts in PC simulation, and
-  reports confirmed issues vs hypotheses without modifying files or claiming hardware execution.
+  Faz validação preventiva de um port Trimui cruzando com TrimuiSmartPro.md e ERROR_DATABASE.md e
+  simulando scripts POSIX no PC. Reporta problemas confirmados vs hipóteses sem alterar arquivos
+  nem afirmar execução no portátil.
+  Use com /trimui-testar ou ao pedir "testar", "verificar compatibilidade" ou "análise preventiva".
 ---
 
 # Trimui — Testar (`/trimui-testar`)

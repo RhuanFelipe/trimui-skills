@@ -1,10 +1,9 @@
 ---
 name: trimui-portar
 description: >-
-  Use this skill when the user invokes /trimui-portar or asks to port or organize a game for Trimui
-  (including brief triggers like "port", "portar", "fazer um port"). Organizes files,
-  initializes PORT_STATE.json/CHANGELOG.md/ERROR_DATABASE.md, and prepares the
-  Trimui directory structure without auto-running subsequent steps.
+  Inicia e organiza um novo port para Trimui: prepara a estrutura de pastas e inicializa
+  PORT_STATE.json, CHANGELOG.md e ERROR_DATABASE.md, sem executar automaticamente as próximas etapas.
+  Use com /trimui-portar ou ao pedir "port", "portar" ou "fazer um port".
 ---
 
 # Trimui — Portar (`/trimui-portar`)

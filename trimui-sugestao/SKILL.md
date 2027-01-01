@@ -1,11 +1,10 @@
 ---
 name: trimui-sugestao
 description: >-
-  Use this skill when the user invokes /trimui-sugestao or /trimui-sugestao, or asks for solution ideas for
-  paused or reverted Trimui ports ("sugestão", "sugestao", "ideias para resolver port parado",
-  "o que tentar no port que falhou"). Reads historico_falhas/*.md and PAUSED_PORTS.json, checks
-  what was modified and failed, cross-references TrimuiSmartPro.md, and proposes concrete fixes
-  without modifying any files.
+  Propõe ideias concretas de solução para ports Trimui pausados ou revertidos em modo somente
+  leitura, cruzando historico_falhas/*.md, PAUSED_PORTS.json e TrimuiSmartPro.md para indicar o
+  que tentar a seguir sem alterar arquivos.
+  Use com /trimui-sugestao ou ao pedir "sugestão" ou "ideias para resolver port parado".
 ---
 
 # Trimui — Sugestão (`/trimui-sugestao` / `/trimui-sugestao`)

@@ -1,12 +1,11 @@
 ---
 name: trimui-analisar
 description: >-
-  Use this skill when the user invokes /trimui-analisar or asks to audit or analyze a Trimui port
-  ("analisar", "auditar port"). Performs a read-only audit of files, ELF dependencies, GLIBC
-  versions, scripts, configs, and compatibility; reports whether missing items can be downloaded
-  (official or closest alternative) or adapted via Docker, returns the real approval percentage
-  (APROVADO, APROVADO COM RESSALVAS, or REPROVADO), and directs the user to /trimui-implementar
-  or /trimui-desfazer / /trimui-pausar-port.
+  Audita um port Trimui em modo somente leitura: verifica arquivos, dependências ELF, GLIBC,
+  scripts, configs e compatibilidade, informando o que pode ser baixado ou adaptado via Docker.
+  Retorna a porcentagem real de aprovação (APROVADO, APROVADO COM RESSALVAS ou REPROVADO) e
+  direciona para /trimui-implementar, /trimui-desfazer ou /trimui-pausar-port.
+  Use com /trimui-analisar ou ao pedir "analisar" / "auditar port".
 ---
 
 # Trimui — Analisar (`/trimui-analisar`)

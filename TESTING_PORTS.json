@@ -1,158 +1,125 @@
 {
-  "testing_ports": [
-    {
-      "port_id": "berserkboy",
-      "project_name": "Berserk Boy",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\berserkboy",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Berserk Boy.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Berserk Boy.png",
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "bladechimera",
-      "project_name": "Blade Chimera",
-      "stage": "/finalizar",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\bladechimera",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Blade Chimera.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Blade Chimera.png",
-      "latest_log": "D:\\Data\\ports\\bladechimera\\logs\\tsp-launch.log",
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "celosia",
-      "project_name": "celosia",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\celosia",
-      "sd_wrapper": null,
-      "sd_cover": null,
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "contrashatteredsoldier",
-      "project_name": "Contra Shattered Soldier",
-      "stage": "implementado",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\contrashatteredsoldier",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Contra Shattered Soldier.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Contra Shattered Soldier.png",
-      "latest_log": "D:\\Data\\ports\\contrashatteredsoldier\\logs\\tsp-launch.log",
-      "updated_at": "2026-12-23T16:22:00-03:00"
-    },
-    {
-      "port_id": "deadcells",
-      "project_name": "Dead Cells",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\deadcells",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Dead Cells.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Dead Cells.png",
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "ghostrider-portverse",
-      "project_name": "Ghost Rider",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\ghostrider-portverse",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Ghost Rider.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Ghost Rider.png",
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "horizonchase",
-      "project_name": "Horizon Chase",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\horizonchase",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Horizon Chase.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Horizon Chase.png",
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "Huntdown",
-      "project_name": "Huntdown",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\Huntdown",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Huntdown.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Huntdown.png",
-      "latest_log": "D:\\Data\\ports\\Huntdown\\logs\\launch-final.log",
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "maxpayne",
-      "project_name": "Max Payne",
-      "stage": "corrigido_aguardando_teste",
-      "sd_drive": "E:\\",
-      "sd_data_dir": "E:\\Data\\ports\\maxpayne",
-      "sd_wrapper": "E:\\Roms\\PORTS\\Max Payne.sh",
-      "sd_cover": "E:\\Imgs\\PORTS\\Max Payne.png",
-      "latest_log": "E:\\Data\\ports\\maxpayne\\logs\\tsp-launch.log",
-      "updated_at": "2026-12-24T12:25:00-03:00"
-    },
-    {
-      "port_id": "neoninferno",
-      "project_name": "Neon Inferno",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\neoninferno",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Neon Inferno.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Neon Inferno.png",
-      "latest_log": "D:\\Data\\ports\\neoninferno\\logs\\tsp-launch.log",
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "saltandsanctuary",
-      "project_name": "Salt and Sanctuary",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\saltandsanctuary",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Salt and Sanctuary.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Salt and Sanctuary.png",
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "sor4",
-      "project_name": "StreetsOfRage4",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\sor4",
-      "sd_wrapper": "D:\\Roms\\PORTS\\StreetsOfRage4.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\StreetsOfRage4.png",
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "steelassault",
-      "project_name": "Steel Assault",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\steelassault",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Steel Assault.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Steel Assault.png",
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    },
-    {
-      "port_id": "strikers_native",
-      "project_name": "Strikers Charged",
-      "stage": "em_teste",
-      "sd_drive": "D:\\",
-      "sd_data_dir": "D:\\Data\\ports\\strikers_native",
-      "sd_wrapper": "D:\\Roms\\PORTS\\Strikers Charged.sh",
-      "sd_cover": "D:\\Imgs\\PORTS\\Strikers Charged.png",
-      "latest_log": null,
-      "updated_at": "2026-12-23T10:37:16-03:00"
-    }
-  ]
+    "testing_ports":  [
+                          {
+                              "port_id":  "Huntdown",
+                              "project_name":  "Huntdown",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\Huntdown",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\Huntdown.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\Huntdown.png",
+                              "latest_log":  "D:\\Data\\ports\\Huntdown\\logs\\launch-final.log",
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "berserkboy",
+                              "project_name":  "Berserk Boy",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\berserkboy",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\Berserk Boy.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\Berserk Boy.png",
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "celosia",
+                              "project_name":  "celosia",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\celosia",
+                              "sd_wrapper":  null,
+                              "sd_cover":  null,
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "deadcells",
+                              "project_name":  "Dead Cells",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\deadcells",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\Dead Cells.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\Dead Cells.png",
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "horizonchase",
+                              "project_name":  "Horizon Chase",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\horizonchase",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\Horizon Chase.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\Horizon Chase.png",
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "neoninferno",
+                              "project_name":  "Neon Inferno",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\neoninferno",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\Neon Inferno.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\Neon Inferno.png",
+                              "latest_log":  "D:\\Data\\ports\\neoninferno\\logs\\tsp-launch.log",
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "saltandsanctuary",
+                              "project_name":  "Salt and Sanctuary",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\saltandsanctuary",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\Salt and Sanctuary.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\Salt and Sanctuary.png",
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "sor4",
+                              "project_name":  "StreetsOfRage4",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\sor4",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\StreetsOfRage4.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\StreetsOfRage4.png",
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "steelassault",
+                              "project_name":  "Steel Assault",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\steelassault",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\Steel Assault.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\Steel Assault.png",
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "strikers_native",
+                              "project_name":  "Strikers Charged",
+                              "stage":  "em_teste",
+                              "sd_drive":  "D:\\",
+                              "sd_data_dir":  "D:\\Data\\ports\\strikers_native",
+                              "sd_wrapper":  "D:\\Roms\\PORTS\\Strikers Charged.sh",
+                              "sd_cover":  "D:\\Imgs\\PORTS\\Strikers Charged.png",
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-23T10:37:16-03:00"
+                          },
+                          {
+                              "port_id":  "soulreaver2",
+                              "project_name":  "Legacy of Kain: Soul Reaver 2",
+                              "stage":  "/trimui-implementar",
+                              "sd_drive":  "E:\\",
+                              "sd_data_dir":  "E:\\Data\\ports\\soulreaver2",
+                              "sd_wrapper":  "E:\\Roms\\PORTS\\Soul Reaver 2.sh",
+                              "sd_cover":  "E:\\Imgs\\PORTS\\Soul Reaver 2.png",
+                              "latest_log":  null,
+                              "updated_at":  "2026-12-31T11:20:30-03:00"
+                          }
+                      ]
 }

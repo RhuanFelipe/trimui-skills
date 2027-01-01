@@ -1,10 +1,10 @@
 ---
 name: trimui-implementar
 description: >-
-  Use this skill when the user invokes /trimui-implementar or asks to apply all performance, FPS,
-  clock, graphics, image, audio, and control optimizations to a Trimui port after /trimui-analisar
-  ("implementar", "aplicar melhorias"). Reads from D:\, applies all applicable TrimuiSmartPro.md
-  improvements, and logs changes in CHANGELOG.md/PORT_STATE.json.
+  Aplica em D:\ todas as melhorias de desempenho, FPS, clock, gráficos, imagem, áudio e controles
+  de TrimuiSmartPro.md após a análise (/trimui-analisar), registrando cada alteração em
+  CHANGELOG.md e PORT_STATE.json.
+  Use com /trimui-implementar ou ao pedir "implementar" / "aplicar melhorias".
 ---
 
 # Trimui — Implementar (`/trimui-implementar`)
@@ -22,7 +22,7 @@ Siga integralmente as regras de:
 1. Ler o port diretamente do disco `D:\` (`D:\Roms\PORTS\`, `D:\Data\ports\`, `D:\Imgs\PORTS\`) e revisar o resultado do `/trimui-analisar`.
 2. **Instalar dependências e adaptar via Docker (quando aplicável):** baixar/instalar todos os arquivos e libs faltantes identificados no `/trimui-analisar` (oficiais primeiro; alternativa mais próxima se não houver oficial). Se precisar de **Docker** para compilar/adaptar algum runtime ou lib (`GLIBC <= 2.28`), confirmar com o usuário antes de usar o Docker, validar com `tsp_elfinfo.py` e instalar no port.
    - **GameMaker (`data.win`):** é nesta etapa que o port testável é montado — baixar `gmloadernext.aarch64` + wrapper da mesma versão, instalar libs aarch64 e converter os dados do usuário para `assets/game.droid`, conforme `../regras/16-gamemaker.md`.
-3. Aplicar todas as melhorias possíveis de desempenho/FPS (CPU `scaling_max_freq` até `2000 MHz`, `scaling_governor=performance`, `devfreq/*/governor=performance`, `zram` condicional), vídeo/imagem (`1280x720`, `LIBGL_FB=2`, `EGL/GLES` nativo ou otimizações `gl4es`/shaders, splash `sdl2imgshow` se pesado) e controles/áudio.
+3. Aplicar todas as melhorias possíveis de desempenho/FPS (CPU `scaling_max_freq` até `2000 MHz`, `scaling_governor=performance`, `devfreq/*/governor=performance`, `zram` condicional), vídeo/imagem (`1280x720`, `LIBGL_FB=2`, `EGL/GLES` nativo ou otimizações `gl4es`/shaders, splash `sdl2imgshow` se pesado) e controles/áudio — **verificando sempre se o jogo é Android ou PC** para adaptar os controles aos botões físicos do Trimui Smart Pro (em jogos Android touch/swipe, mapear D-Pad/Analógico Esquerdo para deslize e Analógico Direito + `R2`/`R3` para cursor/toque; em PC, `gamecontrollerdb.txt`/`gptokeyb`).
    - **Capa obrigatória:** se `D:\Imgs\PORTS\<Nome>.png` ainda não existir, buscar a **arte conceitual/oficial** do jogo e gerar a capa em `848x1229` px (PNG, sem distorcer) no padrão **cabeçalho preto no topo** (`TRIMUI SMART PRO` + silhueta do portátil + `CROSSMIX` com detalhes em **roxo suave** `#A78BFA` / `#B388FF`) + arte abaixo + rodapé `adaptação feita por ig: @rhuanfelipee` conforme `TrimuiSmartPro.md`.
 4. Validar `LF` sem BOM e sintaxe POSIX `sh` dos scripts editados.
 5. **Atualizar cache de ports (`<SD>:\Roms\PORTS\PORTS_cache7.db`):** quando existir no cartão montado (`D:\` ou `E:\`), verificar quantos jogos estão registrados em `PORTS_roms`, adicionar/atualizar o port atual (`<Nome>.sh` + `Imgs/PORTS/<Nome>.png`), validar `PRAGMA integrity_check = ok` e reportar o total atualizado.

@@ -7,8 +7,8 @@
 1. **Listar e selecionar qual jogo foi finalizado (por etapa, com prioridade para Laboratório):**
    - Ao receber `/trimui-finalizar`, coletar os jogos disponíveis em todas as etapas e **apresentar no chat de forma bem separada por bloco**, sempre colocando **Laboratório** em primeiro lugar (prioridade) e depois o restante:
      1. **Laboratório (Prioridade):** ports em `../LAB_PORTS.json` (`EM_LABORATORIO` / `APROVADO`).
-     2. **Update / Otimizar:** ports em `C:\Rhuan\ports\update-port\`, em `../historico_otimizacoes/*.md` ou com `PORT_STATE.json` em `update` / `otimizar-port`.
-     3. **Ports (em andamento):** ports presentes em `<SD>:\Data\ports\` (`D:\` ou `E:\`) e pastas em `C:\Rhuan\ports\port\`.
+     2. **Update / Otimizar:** ports em `C:\Rhuan\ports\update-port\`, em `../historico_otimizacoes/*.md` (excluindo os já marcados como `FINALIZADO` ou `APROVADO / ACERTO`) ou com `PORT_STATE.json` em `update` / `otimizar-port`.
+     3. **Ports (em andamento):** ports presentes em `<SD>:\Data\ports\` (`D:\` ou `E:\`) cujo `PORT_STATE.json` ainda não esteja `FINALIZADO`, e pastas em `C:\Rhuan\ports\port\`.
      4. **Pausar Port / Retornar Port:** ports pausados em `../PAUSED_PORTS.json`.
    - Usar **`ask_question`** para o usuário escolher qual jogo deseja finalizar (listando os de **Laboratório** primeiro, seguidos das demais categorias, mais `"Outro port"` / `"Cancelar"`). Se o usuário já informar o nome do jogo no comando (`/trimui-finalizar <jogo>`), localizar o jogo diretamente na etapa correspondente.
    - Aguardar a escolha do usuário antes de prosseguir.

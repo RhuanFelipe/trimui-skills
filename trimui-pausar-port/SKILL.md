@@ -1,11 +1,10 @@
 ---
 name: trimui-pausar-port
 description: >-
-  Use this skill when the user invokes /trimui-pausar-port or asks to pause a Trimui port that is not
-  working yet ("pausar port", "pausar-port", "salvar progresso e tirar do SD"). Runs the same
-  interactive diagnostic questionnaire as /trimui-desfazer, saves the current development from D:\ back
-  to the port's folder on C:\, cleans only that port from D:\, logs what failed, and provides
-  technical analysis on what is missing, what to research, and how to improve it later.
+  Pausa um port Trimui que ainda não funciona: aplica o questionário de diagnóstico, salva o
+  progresso de D:\ em C:\, remove apenas esse port de D:\, registra o que falhou e mostra análise
+  técnica do que falta pesquisar e melhorar depois.
+  Use com /trimui-pausar-port ou ao dizer "pausar port" ou "salvar progresso e tirar do SD".
 ---
 
 # Trimui — Pausar Port (`/trimui-pausar-port`)

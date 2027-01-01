@@ -1,10 +1,10 @@
 ---
 name: trimui-resumo-desempenho
 description: >-
-  Use this skill when the user invokes /trimui-resumo-desempenho or asks for a read-only
-  technical performance analysis and detailed report of a game/port on the Trimui Smart Pro
-  (FPS, stuttering, RAM, temperature/thermal throttling, CPU/GPU, and stability) using real logs
-  and device files without modifying or creating any code, apps, or tools.
+  Gera uma análise técnica detalhada de desempenho de um port no Trimui Smart Pro (FPS, engasgos,
+  RAM, temperatura/throttling, CPU/GPU e estabilidade) em modo somente leitura, usando logs e
+  arquivos reais do aparelho sem modificar nem criar código ou ferramentas.
+  Use com /trimui-resumo-desempenho.
 ---
 
 # Trimui — Resumo de Desempenho (`/trimui-resumo-desempenho`)

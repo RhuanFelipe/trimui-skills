@@ -1,10 +1,10 @@
 ---
 name: trimui-desfazer
 description: >-
-  Use this skill when the user invokes /trimui-desfazer or asks to revert/undo changes made to a
-  Trimui port ("desfazer", "reverter", "voltar backup"). Has priority over any stage, restores
-  files from BACKUP/ using CHANGELOG.md/PORT_STATE.json, never deletes backups or original
-  game files, and verifies restoration integrity.
+  Desfaz e reverte alterações feitas em um port Trimui restaurando arquivos de BACKUP/ via
+  CHANGELOG.md e PORT_STATE.json, sem nunca apagar backups ou arquivos originais. Tem prioridade
+  sobre qualquer etapa e verifica a integridade após restaurar.
+  Use com /trimui-desfazer ou ao pedir "desfazer", "reverter" ou "voltar backup".
 ---
 
 # Trimui — Desfazer (`/trimui-desfazer`)
